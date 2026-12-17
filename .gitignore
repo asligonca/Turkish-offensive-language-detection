@@ -1,0 +1,21 @@
+# Model dosyaları
+*.pkl
+*.joblib
+*.pt
+*.bin
+*.safetensors
+models/
+model/
+checkpoints/
+berturk*/
+
+# Veri (Drive'da tutulur)
+birlesik_dataset*.csv
+kontrol_seti*
+kappa_seti*
+*ANAHTAR*
+*.zip
+
+# Python / Jupyter
+__pycache__/
+.ipynb_checkpoints/
