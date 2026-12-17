@@ -6,6 +6,10 @@
 
 ## Proje Hakkında
 
+Trakya Üniversitesi Makine Öğrenmesi dersi projesidir. Türkçe sosyal medya metinlerinde saldırgan dil, Türk Ceza Kanunu'nun **TCK 106 (tehdit)**, **TCK 125 (hakaret)** ve **TCK 216 (halkı aşağılama)** maddelerine göre **5 sınıfta** tespit edilir: `yok`, `hedefsiz_kufur`, `tck125_sovme`, `tck106_tehdit`, `tck216_asagilama`. Veri ayrıntıları için bkz. [data/README.md](data/README.md), etiketleme kuralları için [docs/etiketleme_kurallari.md](docs/etiketleme_kurallari.md).
+
+> **Not:** Başlangıçta 2 sınıflı (Hakaret/Temiz) planlanmıştı; TCK'ya göre 5 sınıfa geçildi, ikili sonuç (offensive/not_offensive) 5 sınıftan türetiliyor. Aşağıdaki 2 sınıflı tablo bu ilk planı gösterir.
+
 Türkçe bir metnin (gönderi, yorum, mesaj) **hakaret** içerip içermediğini tahmin eden, platformdan bağımsız bir sınıflandırma sistemi. Her metin için sınıf, olasılık değeri ve karara etki eden kelimeler gösterilir.
 
 | Sınıf | Tanım |
@@ -93,9 +97,23 @@ Yalnızca Türkçe metinler desteklenir. Sistem platformları otomatik taramaz, 
 
 | Üye | Birincil Odak |
 |---|---|
-| **Aslı Gonca** | API, web arayüzü, açıklanabilirlik, deploy, model eğitimi |
-| **Berkay Gündoğan** | Model eğitimi, hiperparametre optimizasyonu, karşılaştırma, hata analizi |
-| **Doğan Orhun Tokdemir** | Veri toplama, etiketleme, önişleme, etiket birleştirme |
+| **Aslı Gonca** | Klasik modeller + arayüz (API, web arayüzü, açıklanabilirlik, deploy) |
+| **Berkay Gündoğan** | BERTurk + elle kontrol seti (hiperparametre optimizasyonu, karşılaştırma, hata analizi) |
+| **Doğan Orhun Tokdemir** | Veri (toplama, etiketleme, önişleme, etiket birleştirme) + MLP |
+
+---
+
+## Klasör Yapısı
+
+```
+app/        Web arayüzü ve API
+data/       Veri notları ve etiket inceleme dosyaları (data/README.md)
+docs/       Etiketleme kuralları
+notebooks/  Eğitim ve analiz defterleri
+results/    Deney günlüğü, indeksler, grafikler/
+scripts/    Yardımcı betikler (etiketleme vb.)
+CLAUDE.md   Proje kuralları
+```
 
 ---
 
