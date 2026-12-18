@@ -23,3 +23,11 @@ Eğitim setinde `yok` sınıfı 20.000'e indirilir (hocanın isteği: toplam ~30
 ## etiket_inceleme/
 
 Etiketleme sürecinden gelen inceleme dosyaları: `llm_etiketler_22151-31471.csv` (LLM etiketleri), `alinti_tehdit.csv`, `belirsiz.csv`, `aday_301.csv`. Kurallar için bkz. [docs/etiketleme_kurallari.md](../docs/etiketleme_kurallari.md).
+
+## Etiketleme katkıları
+
+| Veri | Satır aralığı | Etiketleyen | Dosya |
+|---|---|---|---|
+| Eski veri (tr_offensive_raw) | row 22151–31471 | Berkay | `etiket_inceleme/llm_etiketler_22151-31471.csv` |
+| Yeni veri (birleşik 1. kısım) | row 32000–40000 | Berkay | `etiket_inceleme/llm_etiketler_yeni_32000-40000.csv` (8.001 satır; 8.000'i `birlesik_dataset.csv`'deki son etiketle aynı) |
+| Diğer aralıklar | — | Aslı / Doğan (doldurulacak) | — |
