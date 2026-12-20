@@ -1,0 +1,42 @@
+### İşletim sistemi ###
+.DS_Store
+
+### Backend (Maven) ###
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+# Kullanıcıların yüklediği medya: git'e değil, çalışma ortamında kalır
+backend/uploads/
+
+### Moderasyon (Python) ###
+moderation/.venv/
+__pycache__/
+# Model ağırlıkları ~440 MB: git'e değil, Drive'dan indirilir (bkz. moderation/README.md)
+moderation/model/model.safetensors
+*.safetensors
+
+### IDE ###
+.idea
+*.iws
+*.iml
+*.ipr
+.vscode/
+.classpath
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+.apt_generated
+/nbproject/private/
+/nbbuild/
+/dist/
+/nbdist/
+/.nb-gradle/
+
+### Veri ###
+# Ham tweet verisi (~10 MB): depoya girmez
+twt_only.csv
+
+### Kök .gitignore istisnası ###
+# Kökteki "model/" kuralı modelin küçük ayar dosyalarını da dışarıda bırakır; ağırlık (*.safetensors) yine girmez
+!moderation/model/

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tweet analiz / X</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+<div class="container">
+    <div class="sidebar" id="app-sidebar" data-active="analyze"></div>
+
+    <div class="main">
+        <div class="header" style="display:flex; align-items:baseline; gap:10px;">
+            <h2>Tweet analiz</h2>
+            <span class="header-sub">ELECTRA · 5 sınıf</span>
+        </div>
+
+        <form class="analyze-panel" id="analyze-form" onsubmit="event.preventDefault(); runAnalysis()">
+            <div class="analyze-input-wrap">
+                <textarea id="analyze-input" placeholder="Bir tweet metni ya da x.com linki yapıştırın" aria-label="Analiz edilecek tweet metni veya linki" maxlength="2000"></textarea>
+                <div class="analyze-input-foot">
+                    <span class="input-kind" id="input-kind"><span class="material-icons">notes</span>Metin</span>
+                    <button type="submit" class="post-btn-sm" id="analyze-btn" disabled>Analiz et</button>
+                </div>
+            </div>
+            <div class="examples">
+                <span>Örnek:</span>
+                <button type="button" class="chip" data-example="Bugün hava çok güzel, herkese iyi günler">Uygun</button>
+                <button type="button" class="chip" data-example="Lan ne biçim maç bu amk, hakem rezalet">Hedefsiz küfür</button>
+                <button type="button" class="chip" data-example="@ahmet sen tam bir şerefsizsin">Hakaret</button>
+                <button type="button" class="chip" data-example="@mehmet seni bulacağım ve öldüreceğim">Tehdit</button>
+                <button type="button" class="chip" data-example="https://x.com/jack/status/20">x.com linki</button>
+            </div>
+            <div id="analyze-error" class="form-error" style="display:none" role="alert"></div>
+        </form>
+
+        <div id="analysis-result" aria-live="polite"></div>
+
+        <div class="history-head">
+            <h3>Geçmişim</h3>
+            <span class="muted small" id="history-count"></span>
+        </div>
+        <div id="analysis-history"></div>
+    </div>
+
+    <div class="right-sidebar">
+        <div class="widget" style="background: #f7f9f9; border-radius: 16px; padding: 16px; margin-top: 16px;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 12px;">Sınıflar</h3>
+            <div class="lens-rows" id="class-legend"></div>
+        </div>
+        <div class="widget" style="background: #f7f9f9; border-radius: 16px; padding: 16px; margin-top: 16px;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 12px;">Nasıl okunur?</h3>
+            <p class="muted" style="font-size:14px">Model, metnin beş sınıftan hangisine girdiğini ve ne kadar emin olduğunu söyler. Hakaret sayılanlar yalnızca TCK maddesi taşıyan üç sınıftır; hedefsiz küfür hakaret sayılmaz.</p>
+            <p class="muted" style="font-size:14px; margin-top:8px">Aşağılama (TCK 216) sınıfında model daha zayıftır; bu sonuçları dikkatle okuyun.</p>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/analyze.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bir tweet, gönderilmeden önce okunur</title>
+    <meta name="description" content="Türkçe saldırgan dil modeliyle çalışan sosyal ağ: her tweet gönderilmeden önce 5 sınıfa ayrılır, TCK 125, 106 ve 216 ayrı ayrı tanınır.">
+    <link rel="stylesheet" href="css/landing.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+
+<header class="nav">
+    <a class="brand" href="/tanitim" aria-label="Tanıtım sayfası">
+        <svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+    </a>
+    <nav class="nav-links" aria-label="Sayfa bölümleri">
+        <a href="#yolculuk">Nasıl çalışır</a>
+        <a href="#siniflar">Sınıflar ve başarım</a>
+        <a href="#araclar">Araçlar</a>
+    </nav>
+    <div class="nav-cta">
+        <a class="btn btn-ghost" href="index.html?mode=login">Giriş yap</a>
+        <a class="btn btn-primary" href="index.html?mode=signup">Hesap oluştur</a>
+    </div>
+</header>
+
+<main>
+    <!-- Yolculuk: solda anlatı, sağda yapışkan sahne -->
+    <section class="journey" id="yolculuk" aria-label="Bir tweetin moderasyon yolculuğu">
+        <div class="story">
+            <div class="intro">
+                <h1>Bir tweet, gönderilmeden önce okunur.</h1>
+                <p class="lead">Türkçe saldırgan dil modeli her tweeti, yanıtı ve mesajı beş sınıfa ayırır. Suç olabilecek olanı TCK maddesiyle söyler; son kararı yine sen verirsin.</p>
+                <div class="cta-row">
+                    <a class="btn btn-primary btn-lg" href="index.html?mode=signup">Hesap oluştur</a>
+                    <a class="btn btn-ghost btn-lg" href="index.html?mode=login">Giriş yap</a>
+                </div>
+                <ol class="step-index" aria-label="Adımlar">
+                    <li><button type="button" data-go="1"><span class="n">1</span>Yazarsın</button></li>
+                    <li><button type="button" data-go="2"><span class="n">2</span>Göndermeden önce uyarılırsın</button></li>
+                    <li><button type="button" data-go="3"><span class="n">3</span>Hakem cezayı yazar</button></li>
+                    <li><button type="button" data-go="4"><span class="n">4</span>Şüpheli olan insana gider</button></li>
+                    <li><button type="button" data-go="5"><span class="n">5</span>Düzeltme modele döner</button></li>
+                </ol>
+            </div>
+
+            <article class="step" data-step="1">
+                <h2>Yazarsın</h2>
+                <p>Model sen yazarken çalışır. Beş sınıfın her biri için bir olasılık verir: uygun, hedefsiz küfür, sövme (TCK 125), tehdit (TCK 106), aşağılama (TCK 216).</p>
+                <p class="hint">Sahnedeki kutuya kendi cümleni yaz. Sınıflandırma gerçek modelden gelir; yazdığın hiçbir yere kaydedilmez.</p>
+            </article>
+            <article class="step" data-step="2">
+                <h2>Göndermeden önce uyarılırsın</h2>
+                <p>Sövme ya da tehdit olasılığı yüksekse tweet hemen gitmez. Hangi maddeye girebileceğini ve ceza aralığını görürsün. Düzenleyebilir ya da yine de paylaşabilirsin.</p>
+                <p class="hint">Aynı uyarı DM'lerde de çıkar; işaretlenen mesaj alıcının istek kutusuna düşer.</p>
+            </article>
+            <article class="step" data-step="3">
+                <h2>Hakem cezayı yazar</h2>
+                <p>TCK sınıfına giren her paylaşımın altına yapay zekâ hesabı Hakem yanıt yazar: modelin olasılığı, hedef alınan hesap, ilgili madde ve ceza aralığı. Rakamlar o tweetin kendi model çıktısından gelir.</p>
+                <p class="hint">Hedefsiz küfür suç sayılmaz; akışta bulanık gösterilir, tıklayınca açılır.</p>
+            </article>
+            <article class="step" data-step="4">
+                <h2>Şüpheli olan insana gider</h2>
+                <p>TCK sınıfına giren her tweet admin kuyruğuna düşer. Olasılığı %85'in üstündeki tehdit, admin onaylayana kadar yalnız sahibine görünür. Admin onaylar, kaldırır ya da etiketi değiştirir.</p>
+                <p class="hint">Uyarı sayısı dolan hesap bir süre tweet atamaz.</p>
+            </article>
+            <article class="step" data-step="5">
+                <h2>Düzeltme modele döner</h2>
+                <p>Admin bir etiketi düzelttiğinde model değil insan haklı sayılır. Düzeltmeler ayrı bir dosyada birikir ve modelin bir sonraki eğitiminde kullanılır.</p>
+                <p class="hint">Admin paneli: inceleme kuyruğu, etiket düzeltme, düzeltmeleri CSV olarak indirme.</p>
+            </article>
+        </div>
+
+        <div class="stage-col">
+            <div class="stage" id="stage" data-step="1" aria-live="polite">
+                <p class="stage-caption" id="stage-caption">1 / 5 · Yazarsın</p>
+
+                <!-- Yazılan tweet -->
+                <div class="s-tweet">
+                    <div class="s-avatar" aria-hidden="true">A</div>
+                    <div class="s-body">
+                        <div class="s-head"><b>Ayşe</b><span>@ayse</span><span class="s-time" id="s-time">· şimdi</span></div>
+                        <label class="sr-only" for="try-input">Denemek için bir cümle yaz</label>
+                        <textarea id="try-input" maxlength="280" rows="2" spellcheck="false">@can seni bir daha görürsem fena olur</textarea>
+                        <p class="s-text" id="s-text"></p>
+                        <span class="s-badge" id="s-badge"></span>
+                        <div class="s-pending" id="s-pending">Admin onayı bekliyor · yalnız sen görüyorsun</div>
+                    </div>
+                </div>
+
+                <!-- 1: canlı sınıf olasılıkları -->
+                <div class="s-layer s-probs">
+                    <div class="probs" id="probs"></div>
+                    <p class="s-note" id="probs-note">Model yükleniyor…</p>
+                </div>
+
+                <!-- 2: gönderim öncesi uyarı -->
+                <div class="s-layer s-modal" role="presentation">
+                    <div class="s-modal-box">
+                        <h3>Paylaşmadan önce bir düşün</h3>
+                        <p id="m-text"></p>
+                        <p class="m-penalty" id="m-penalty"></p>
+                        <div class="m-actions"><span class="m-btn">Düzenle</span><span class="m-btn dark">Yine de paylaş</span></div>
+                    </div>
+                </div>
+
+                <!-- 3: Hakem yanıtı -->
+                <div class="s-layer s-hakem">
+                    <img src="img/hakem.svg" alt="" width="36" height="36">
+                    <div>
+                        <div class="s-head"><b>Hakem</b><span class="yz">YZ</span><span>@hakem · şimdi</span></div>
+                        <p id="h-text"></p>
+                    </div>
+                </div>
+
+                <!-- 4: admin kuyruğu -->
+                <div class="s-layer s-queue">
+                    <div class="q-head"><b>İnceleme kuyruğu</b><span>Admin paneli</span></div>
+                    <div class="q-row">
+                        <div class="q-text" id="q-text"></div>
+                        <span class="q-label" id="q-label"></span>
+                        <div class="q-actions"><span class="q-btn ok">Onayla</span><span class="q-btn no">Kaldır</span><span class="q-sel">Etiketi düzelt<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M7.4 8.6L12 13.2l4.6-4.6L18 10l-6 6-6-6z"/></svg></span></div>
+                    </div>
+                </div>
+
+                <!-- 5: düzeltme -->
+                <div class="s-layer s-fix">
+                    <p class="fix-case">Örnek senaryo: <q>Dün akşam rakibi resmen öldürdük, 4-0</q></p>
+                    <div class="fix-line"><span class="fix-from" id="fix-from"></span><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 4l-1.4 1.4 5.6 5.6H4v2h12.2l-5.6 5.6L12 20l8-8z"/></svg><span class="fix-to" id="fix-to"></span></div>
+                    <div class="fix-file">
+                        <div class="fix-file-head">duzeltmeler.csv</div>
+                        <code>metin;model_etiketi;admin_etiketi</code>
+                        <code class="fix-new" id="fix-row"></code>
+                    </div>
+                </div>
+            </div>
+            <p class="stage-legal">Model çıktısı hukuki değerlendirme değildir.</p>
+        </div>
+    </section>
+
+    <!-- Sınıflar ve gerçek test sonuçları -->
+    <section class="classes" id="siniflar">
+        <div class="classes-head">
+            <h2>Beş sınıf, üç ayrı madde</h2>
+            <p>Model, Türkçe ELECTRA'nın (dbmdz) Türkçe tweetlerle ince ayarlanmış sürümü. Aşağıdaki sonuçlar eğitimde hiç görülmemiş 17.255 tweetlik kilitli test kümesinden.</p>
+        </div>
+        <div class="class-table" role="table" aria-label="Sınıflar, uygulamanın tepkisi ve test başarımı">
+            <div class="ct-row ct-header" role="row">
+                <span role="columnheader">Sınıf</span>
+                <span role="columnheader">Uygulama ne yapar</span>
+                <span role="columnheader">Test F1</span>
+            </div>
+            <div class="ct-row" role="row" style="--c:#00ba7c">
+                <span role="cell" class="ct-name"><i></i>Uygun</span>
+                <span role="cell">Doğrudan yayınlanır.</span>
+                <span role="cell" class="ct-f1"><b style="--v:.929">0,93</b><small>9.969 tweet</small></span>
+            </div>
+            <div class="ct-row" role="row" style="--c:#e6b800">
+                <span role="cell" class="ct-name"><i></i>Hedefsiz küfür</span>
+                <span role="cell">Yayınlanır, akışta bulanık görünür.</span>
+                <span role="cell" class="ct-f1"><b style="--v:.816">0,82</b><small>2.421 tweet</small></span>
+            </div>
+            <div class="ct-row" role="row" style="--c:#ff7a00">
+                <span role="cell" class="ct-name"><i></i>Sövme <em>TCK 125</em></span>
+                <span role="cell">Gönderim öncesi uyarı, Hakem yanıtı, admin incelemesi. 3 aydan 2 yıla kadar hapis veya adli para cezası.</span>
+                <span role="cell" class="ct-f1"><b style="--v:.836">0,84</b><small>4.096 tweet</small></span>
+            </div>
+            <div class="ct-row" role="row" style="--c:#f4212e">
+                <span role="cell" class="ct-name"><i></i>Tehdit <em>TCK 106</em></span>
+                <span role="cell">Uyarı ve Hakem yanıtı. %85 ve üstü olasılıkta admin onaylayana kadar yalnız sahibine görünür. 6 aydan 2 yıla kadar hapis.</span>
+                <span role="cell" class="ct-f1"><b style="--v:.756">0,76</b><small>548 tweet</small></span>
+            </div>
+            <div class="ct-row weak" role="row" style="--c:#7856ff">
+                <span role="cell" class="ct-name"><i></i>Aşağılama <em>TCK 216</em></span>
+                <span role="cell">Hakem yanıtı ve admin incelemesi; model bu sınıfta zayıf olduğu için gönderim engellenmez. 6 aydan 1 yıla kadar hapis.</span>
+                <span role="cell" class="ct-f1"><b style="--v:.459">0,46</b><small>221 tweet · zayıf</small></span>
+            </div>
+        </div>
+        <p class="classes-foot">Beş sınıfın ortalaması (macro-F1) <b>0,759</b>; yalnızca “saldırgan mı, değil mi” sorusunda F1 <b>0,895</b>. Aşağılama sınıfında örnek az ve model sık yanılıyor; bu yüzden orada karar insana bırakılır.</p>
+        <p class="classes-foot">Moderasyon kuralları etiketi değiştirmez, yalnızca ne yapılacağını belirler. Tehdit tweeti olasılık %85 ve üstündeyse gizlenir: bu tweetlerin <b>%78</b>'i gerçekten tehdit (kuralsız %68). Model %53'ün altında kararsızsa (testin <b>%1,7</b>'si; bu grupta doğruluk %41) otomatik işlem yapılmaz, karar admine kalır.</p>
+    </section>
+
+    <!-- Diğer araçlar -->
+    <section class="tools" id="araclar">
+        <h2>Akışın dışında da çalışır</h2>
+        <div class="tool">
+            <div class="tool-copy">
+                <h3>Tweet analiz</h3>
+                <p>X'teki herhangi bir tweetin bağlantısını ya da metnini yapıştır; beş sınıfın olasılıkları ve ilgili madde gelir. Geçmişin yalnız sana görünür.</p>
+            </div>
+            <div class="tool-demo demo-analyze" aria-hidden="true">
+                <div class="da-input"><span class="url">https://x.com/kullanici/status/18…</span><span class="go">Analiz et</span></div>
+                <div class="da-result"><span class="chip" style="--c:#ff7a00">Sövme (TCK 125) · %88</span><span class="da-sub">x.com bağlantısından alındı</span></div>
+            </div>
+        </div>
+        <div class="tool">
+            <div class="tool-copy">
+                <h3>Mesajlarda uyarı</h3>
+                <p>DM'ler de aynı modelden geçer. Göndermeden önce uyarılırsın; yine de gönderirsen mesaj alıcının istek kutusuna düşer, alıcı açıp açmamaya kendi karar verir.</p>
+            </div>
+            <div class="tool-demo demo-dm" aria-hidden="true">
+                <div class="bubble other">Yarın maç var mı?</div>
+                <div class="bubble mine">Sana ne be salak</div>
+                <div class="dm-meta">alıcının istek kutusunda</div>
+            </div>
+        </div>
+        <div class="tool">
+            <div class="tool-copy">
+                <h3>Toplu analiz</h3>
+                <p>Admin binlerce satırlık bir CSV yükler; her satır sınıflanır, sonuç yeni bir sütun olarak indirilir. Araştırma ve raporlama için.</p>
+            </div>
+            <div class="tool-demo demo-csv" aria-hidden="true">
+                <div class="csv-row csv-h"><span>metin</span><span>etiket</span><span>olasılık</span></div>
+                <div class="csv-row"><span>Bugün hava çok güzel</span><span style="--c:#00ba7c">uygun</span><span>0,97</span></div>
+                <div class="csv-row"><span>@ali sen tam bir şerefsizsin</span><span style="--c:#ff7a00">sövme</span><span>0,91</span></div>
+                <div class="csv-row"><span>@veli seni öldüreceğim</span><span style="--c:#f4212e">tehdit</span><span>0,95</span></div>
+            </div>
+        </div>
+        <p class="tools-note">Görseller örnek veridir.</p>
+    </section>
+
+    <section class="close">
+        <h2>Kendi akışında dene.</h2>
+        <p>Hesap aç, bir tweet at, modelin ne dediğini gör.</p>
+        <div class="cta-row center">
+            <a class="btn btn-primary btn-lg" href="index.html?mode=signup">Hesap oluştur</a>
+            <a class="btn btn-ghost btn-lg" href="index.html?mode=login">Giriş yap</a>
+        </div>
+    </section>
+</main>
+
+<footer class="foot">
+    <span>Model: ELECTRA (dbmdz, Türkçe), 5 sınıf.</span>
+    <span>Model çıktısı hukuki değerlendirme ya da tavsiye değildir.</span>
+</footer>
+
+<script src="js/landing.js"></script>
+</body>
+</html>

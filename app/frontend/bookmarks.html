@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yer işaretleri / X</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+<div class="container">
+    <div class="sidebar" id="app-sidebar" data-active="bookmarks"></div>
+
+    <div class="main">
+        <div class="header">
+            <h2>Yer işaretleri</h2>
+        </div>
+
+        <div id="bookmarks-feed">
+            <div style="text-align: center; padding: 40px; color: #536471;">
+                <span class="material-icons" style="font-size: 48px;">hourglass_empty</span>
+                <p>Yer işaretleri yükleniyor…</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="right-sidebar">
+        <div class="search-box">
+            <span class="material-icons" style="color:#536471">search</span>
+            <input type="text" class="search-input" placeholder="Ara">
+        </div>
+
+        <div class="widget" style="background: #f7f9f9; border-radius: 16px; padding: 16px; margin-top: 16px;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 16px;">Yer işaretleriniz</h3>
+            <div style="padding: 12px 0; color: #536471; font-size: 13px;">
+                <div style="color: #0f1419; font-weight: 700; font-size: 15px; margin-top: 4px;">Tweetleri sonra okumak için saklayın</div>
+                <div style="font-size: 13px; margin-top: 2px;">Yer işareti koyduğunuz tweetler burada görünür</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/bookmarks.js"></script>
+</body>
+</html>

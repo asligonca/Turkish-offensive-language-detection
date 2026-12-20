@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tweet / X</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+<div class="container">
+    <div class="sidebar" id="app-sidebar" data-active=""></div>
+
+    <div class="main">
+        <div class="header">
+            <div style="display: flex; align-items: center; gap: 24px;">
+                <button onclick="window.history.back()" style="width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 50%; color: #0f1419; transition: 0.2s;">
+                    <span class="material-icons">arrow_back</span>
+                </button>
+                <h2>Tweet</h2>
+            </div>
+        </div>
+
+        <div id="tweet-detail"></div>
+
+        <div class="composer reply-composer">
+            <img src="img/avatar.svg" class="user-avatar-sm my-avatar">
+            <div style="width: 100%;">
+                <textarea id="reply-input" placeholder="Yanıtını yaz" rows="3"></textarea>
+                <div id="reply-media-preview"></div>
+                <div class="composer-tools">
+                    <div>
+                        <label for="reply-file-upload" class="tool-icon material-icons">image</label>
+                        <input type="file" id="reply-file-upload" hidden accept="image/*,video/*">
+                    </div>
+                    <button id="reply-submit" class="post-btn-sm">Yanıtla</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="replies"></div>
+    </div>
+
+    <div class="right-sidebar">
+        <div class="search-box">
+            <span class="material-icons" style="color:#536471">search</span>
+            <input type="text" class="search-input" placeholder="Ara">
+        </div>
+
+        <div class="widget" style="background: #f7f9f9; border-radius: 16px; padding: 16px; margin-top: 16px;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 16px;">Gündem</h3>
+            <div style="padding: 12px 0; color: #536471; font-size: 13px;">
+                <div style="color: #0f1419; font-weight: 700; font-size: 15px; margin-top: 4px;">Sohbete katılın</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/tweet.js"></script>
+</body>
+</html>

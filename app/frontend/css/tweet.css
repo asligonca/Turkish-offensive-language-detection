@@ -1,0 +1,153 @@
+.tweet-header {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    padding: 16px;
+    border-bottom: 1px solid #eff3f4;
+    position: sticky;
+    top: 0;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(12px);
+    z-index: 10;
+}
+
+.tweet-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.tweet-detail {
+    padding: 16px;
+    border-bottom: 1px solid #eff3f4;
+}
+
+.tweet-detail-header {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.avatar-lg {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+.name-lg {
+    font-size: 17px;
+    font-weight: 700;
+}
+
+.username-lg {
+    font-size: 15px;
+    color: #536471;
+}
+
+.tweet-detail-text {
+    font-size: 23px;
+    line-height: 28px;
+    margin-bottom: 16px;
+    word-wrap: break-word;
+}
+
+.tweet-detail-media {
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+}
+
+.tweet-detail-media img,
+.tweet-detail-media video {
+    width: 100%;
+    max-height: 600px;
+    object-fit: cover;
+    display: block;
+}
+
+.tweet-detail-time {
+    font-size: 15px;
+    color: #536471;
+    padding: 16px 0;
+    border-bottom: 1px solid #eff3f4;
+}
+
+.tweet-detail-stats {
+    display: flex;
+    gap: 20px;
+    padding: 16px 0;
+    border-bottom: 1px solid #eff3f4;
+}
+
+.stat-item {
+    display: flex;
+    gap: 4px;
+    cursor: pointer;
+}
+
+.stat-item:hover {
+    text-decoration: underline;
+}
+
+.stat-number {
+    font-weight: 700;
+    color: #0f1419;
+}
+
+.stat-label {
+    color: #536471;
+}
+
+.tweet-detail-actions {
+    display: flex;
+    justify-content: space-around;
+    padding: 8px 0;
+    border-bottom: 1px solid #eff3f4;
+}
+
+.action-btn-lg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: none;
+    border: none;
+    color: #536471;
+    cursor: pointer;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+
+.action-btn-lg:hover {
+    background: rgba(29, 155, 240, 0.1);
+}
+
+.action-btn-lg.like:hover {
+    color: #f91880;
+    background: rgba(249, 24, 128, 0.1);
+}
+
+.action-btn-lg.rt:hover {
+    color: #00ba7c;
+    background: rgba(0, 186, 124, 0.1);
+}
+
+.action-btn-lg.liked svg path {
+    fill: #f91880 !important;
+}
+
+.action-btn-lg.retweeted svg path {
+    fill: #00ba7c !important;
+}
+
+.reply-composer {
+    display: flex;
+    gap: 12px;
+    padding: 16px;
+    border-bottom: 8px solid #eff3f4;
+}
+
+.reply-tweet {
+    border-bottom: 1px solid #eff3f4;
+}

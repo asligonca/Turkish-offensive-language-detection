@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" role="img" aria-label="Hakem">
+  <rect width="400" height="400" fill="#1d9bf0"/>
+  <!-- arkadaki kart -->
+  <rect x="128" y="92" width="132" height="186" rx="20" fill="#8ecdf8" transform="rotate(-10 194 185)"/>
+  <!-- öndeki kart: § işareti -->
+  <g transform="rotate(10 214 200)">
+    <rect x="148" y="104" width="132" height="186" rx="20" fill="#ffffff"/>
+    <path d="M238 152c-6-10-17-15-30-15-18 0-30 10-30 24 0 30 58 22 58 52 0 8-4 14-11 18
+             M190 248c6 10 17 15 30 15 18 0 30-10 30-24 0-30-58-22-58-52 0-8 4-14 11-18"
+          fill="none" stroke="#1d9bf0" stroke-width="14" stroke-linecap="round" transform="translate(-6 0)"/>
+  </g>
+</svg>

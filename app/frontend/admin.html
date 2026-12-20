@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin paneli / X</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .admin-container {
+            display: flex;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+
+        .admin-sidebar {
+            width: 250px;
+            border-right: 1px solid #eff3f4;
+            padding: 20px;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .admin-main {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .admin-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            border-radius: 24px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            margin-bottom: 8px;
+        }
+
+        .admin-nav-item:hover {
+            background-color: rgba(0, 0, 0, 0.06);
+        }
+
+        .admin-nav-item.active {
+            background-color: rgba(29, 155, 240, 0.1);
+            color: #1d9bf0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #f7f9f9;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #eff3f4;
+        }
+
+        .stat-value {
+            font-size: 32px;
+            font-weight: 800;
+            color: #1d9bf0;
+            margin: 8px 0;
+        }
+
+        .stat-label {
+            color: #536471;
+            font-size: 14px;
+        }
+
+        .stat-icon {
+            font-size: 40px;
+            color: #1d9bf0;
+        }
+
+        .data-table {
+            background: #f7f9f9;
+            border-radius: 16px;
+            border: 1px solid #eff3f4;
+            overflow: hidden;
+            margin-bottom: 30px;
+        }
+
+        .table-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            border-bottom: 1px solid #eff3f4;
+        }
+
+        .table-title {
+            font-size: 20px;
+            font-weight: 800;
+        }
+
+        .table-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .action-btn-small {
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: #1d9bf0;
+            color: white;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .action-btn-small:hover {
+            background: #1a8cd8;
+        }
+
+        .action-btn-small.secondary {
+            background: transparent;
+            border: 1px solid #eff3f4;
+            color: #0f1419;
+        }
+
+        .action-btn-small.secondary:hover {
+            background: rgba(0, 0, 0, 0.06);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 16px 20px;
+            background: #eff3f4;
+            font-weight: 700;
+            font-size: 14px;
+            color: #0f1419;
+        }
+
+        td {
+            padding: 16px 20px;
+            border-top: 1px solid #eff3f4;
+            font-size: 15px;
+        }
+
+        tr:hover {
+            background: rgba(0, 0, 0, 0.03);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .badge.success {
+            background: rgba(0, 186, 124, 0.2);
+            color: #00ba7c;
+        }
+
+        .badge.danger {
+            background: rgba(249, 24, 128, 0.2);
+            color: #f91880;
+        }
+
+        .badge.primary {
+            background: rgba(29, 155, 240, 0.2);
+            color: #1d9bf0;
+        }
+
+        .table-btn {
+            padding: 6px 12px;
+            border-radius: 16px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-right: 8px;
+        }
+
+        .table-btn.verify {
+            background: rgba(29, 155, 240, 0.1);
+            color: #1d9bf0;
+        }
+
+        .table-btn.delete {
+            background: rgba(249, 24, 128, 0.1);
+            color: #f91880;
+        }
+
+        .table-btn.toggle {
+            background: rgba(255, 212, 0, 0.1);
+            color: #ffd400;
+        }
+
+        .table-btn:hover {
+            opacity: 0.8;
+        }
+
+        .chart-container {
+            background: #f7f9f9;
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid #eff3f4;
+            margin-bottom: 30px;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #536471;
+        }
+
+        .section {
+            display: none;
+        }
+
+        .section.active {
+            display: block;
+        }
+    
+        /* responsive: dar ekranda menü üstte yatay şerit olur */
+        @media (max-width: 900px) {
+            .admin-container { flex-direction: column; }
+            .admin-sidebar { width: 100%; height: auto; position: static; display: flex; flex-wrap: wrap; gap: 4px; padding: 12px; border-right: 0; border-bottom: 1px solid #eff3f4; }
+            .admin-sidebar .logo { margin: 0 8px 0 0 !important; }
+            .admin-sidebar > div:last-child { margin: 0 !important; padding: 0 !important; border: 0 !important; }
+            .admin-nav-item { margin: 0; }
+            .admin-main { padding: 16px; }
+            .data-table { overflow-x: auto; }
+        }
+    </style>
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+<div class="admin-container">
+    <div class="admin-sidebar">
+        <a href="home.html" class="logo" style="display: block; margin-bottom: 30px;">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="30" height="30">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+        </a>
+
+        <div class="admin-nav-item active" data-section="dashboard">
+            <span class="material-icons">dashboard</span>
+            <span>Genel bakış</span>
+        </div>
+
+        <div class="admin-nav-item" data-section="users">
+            <span class="material-icons">people</span>
+            <span>Kullanıcılar</span>
+        </div>
+
+        <div class="admin-nav-item" data-section="posts">
+            <span class="material-icons">article</span>
+            <span>Tweetler</span>
+        </div>
+
+        <div class="admin-nav-item" data-section="moderation">
+            <span class="material-icons">shield</span>
+            <span>Moderasyon</span>
+        </div>
+
+        <div class="admin-nav-item" data-section="batch">
+            <span class="material-icons">table_view</span>
+            <span>Toplu analiz</span>
+        </div>
+
+        <div class="admin-nav-item" data-section="exports">
+            <span class="material-icons">download</span>
+            <span>Dışa aktar</span>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 30px; border-top: 1px solid #eff3f4;">
+            <a href="home.html" class="admin-nav-item">
+                <span class="material-icons">arrow_back</span>
+                <span>Ana sayfaya dön</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="admin-main">
+        <!-- Dashboard Section -->
+        <div class="section active" id="dashboard">
+            <h1 style="font-size: 32px; margin-bottom: 30px;">Genel bakış</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <span class="material-icons stat-icon">people</span>
+                    <div class="stat-value" id="stat-users">-</div>
+                    <div class="stat-label">Kullanıcı</div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="material-icons stat-icon">article</span>
+                    <div class="stat-value" id="stat-posts">-</div>
+                    <div class="stat-label">Tweet</div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="material-icons stat-icon">favorite</span>
+                    <div class="stat-value" id="stat-likes">-</div>
+                    <div class="stat-label">Beğeni</div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="material-icons stat-icon">repeat</span>
+                    <div class="stat-value" id="stat-retweets">-</div>
+                    <div class="stat-label">Retweet</div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="material-icons stat-icon">trending_up</span>
+                    <div class="stat-value" id="stat-active-today">-</div>
+                    <div class="stat-label">Bugün aktif</div>
+                </div>
+
+                <div class="stat-card">
+                    <span class="material-icons stat-icon">calendar_today</span>
+                    <div class="stat-value" id="stat-active-week">-</div>
+                    <div class="stat-label">Bu hafta aktif</div>
+                </div>
+            </div>
+
+            <div class="data-table">
+                <div class="table-header">
+                    <div class="table-title">En çok tweet atanlar</div>
+                </div>
+                <div id="top-users-tweets" class="loading">Yükleniyor…</div>
+            </div>
+
+            <div class="data-table">
+                <div class="table-header">
+                    <div class="table-title">En çok beğenilen tweetler</div>
+                </div>
+                <div id="top-posts-likes" class="loading">Yükleniyor…</div>
+            </div>
+        </div>
+
+        <!-- Users Section -->
+        <div class="section" id="users">
+            <h1 style="font-size: 32px; margin-bottom: 30px;">Kullanıcılar</h1>
+
+            <div class="data-table">
+                <div class="table-header">
+                    <div class="table-title">Tüm kullanıcılar</div>
+                </div>
+                <div id="users-table" class="loading">Yükleniyor…</div>
+            </div>
+        </div>
+
+        <!-- Posts Section -->
+        <div class="section" id="posts">
+            <h1 style="font-size: 32px; margin-bottom: 30px;">Tweetler</h1>
+
+            <div class="data-table">
+                <div class="table-header">
+                    <div class="table-title">Tüm tweetler</div>
+                </div>
+                <div id="posts-table" class="loading">Yükleniyor…</div>
+            </div>
+        </div>
+
+        <!-- Moderation Section -->
+        <div class="section" id="moderation">
+            <h1 style="font-size: 32px; margin-bottom: 30px;">Moderasyon</h1>
+
+            <div class="stats-grid" id="moderation-stats"></div>
+
+            <div class="data-table">
+                <div class="table-header" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+                    <div class="table-title">İnceleme kuyruğu</div>
+                    <div style="display:flex; gap:8px">
+                        <button class="table-btn toggle" onclick="runBackfill()" title="Sınıfı boş tweet'leri modelle etiketle">Sınıfsızları etiketle</button>
+                        <button class="table-btn verify" onclick="exportCorrections()" title="Admin düzeltmeleri: yeniden eğitim verisi">Düzeltmeleri indir (CSV)</button>
+                        <button class="table-btn" onclick="loadModeration()">Yenile</button>
+                    </div>
+                </div>
+                <div id="moderation-queue" class="loading">Yükleniyor…</div>
+            </div>
+        </div>
+
+        <!-- Toplu analiz -->
+        <div class="section" id="batch">
+            <h1 style="font-size: 32px; margin-bottom: 8px;">Toplu analiz</h1>
+            <div class="section-head">
+                <p>CSV ya da TXT dosyası yükleyin, metin sütununu seçin. Her satır modelden geçer; sonuçları tablo ve dağılım olarak görür, CSV olarak indirirsiniz. Sonuçlar veritabanına kaydedilmez.</p>
+            </div>
+
+            <label class="dropzone" id="batch-dropzone" for="batch-file">
+                <span class="material-icons">upload_file</span>
+                <b>Dosyayı buraya bırakın ya da seçmek için tıklayın</b>
+                <span class="small">.csv (virgül, noktalı virgül veya sekme ile ayrılmış) ya da her satırı bir tweet olan .txt · en fazla 10.000 satır</span>
+            </label>
+            <input type="file" id="batch-file" hidden accept=".csv,.tsv,.txt,text/csv,text/plain">
+
+            <div id="batch-config" style="display:none">
+                <div class="batch-config">
+                    <div class="field">
+                        <label for="batch-column">Metin sütunu</label>
+                        <select id="batch-column" class="input"></select>
+                    </div>
+                    <div class="field">
+                        <label>Dosya</label>
+                        <div id="batch-file-info" class="muted" style="height:40px; display:flex; align-items:center"></div>
+                    </div>
+                    <button class="btn btn-primary" id="batch-run" onclick="runBatch()"><span class="material-icons" style="font-size:18px">play_arrow</span>Analizi başlat</button>
+                    <button class="btn btn-glass" id="batch-cancel" onclick="cancelBatch()" style="display:none">Durdur</button>
+                </div>
+                <div id="batch-preview" class="muted small"></div>
+            </div>
+
+            <div id="batch-progress" style="display:none" aria-live="polite">
+                <div class="progress"><i id="batch-progress-bar"></i></div>
+                <div class="muted small tabular" id="batch-progress-text"></div>
+            </div>
+
+            <div id="batch-error" class="form-error" style="display:none; margin-top:10px"></div>
+
+            <div id="batch-results" style="display:none">
+                <div class="batch-summary" id="batch-summary"></div>
+                <div class="lens-bar" id="batch-dist-bar" style="margin:0 0 18px"></div>
+                <div class="data-table">
+                    <div class="table-header" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap">
+                        <div class="table-title">Sonuçlar</div>
+                        <div class="table-tools">
+                            <div class="segmented" id="batch-filter"></div>
+                            <button class="table-btn verify" onclick="downloadBatchCsv()">CSV indir</button>
+                        </div>
+                    </div>
+                    <div id="batch-table"></div>
+                </div>
+                <p class="muted small" id="batch-disclaimer"></p>
+            </div>
+        </div>
+
+        <!-- Exports Section -->
+        <div class="section" id="exports">
+            <h1 style="font-size: 32px; margin-bottom: 30px;">Dışa aktar</h1>
+
+            <div class="stats-grid">
+                <div class="stat-card" style="cursor: pointer;" onclick="exportUsersPDF()">
+                    <span class="material-icons stat-icon">picture_as_pdf</span>
+                    <div class="stat-label" style="margin-top: 16px;">Kullanıcı raporu (PDF)</div>
+                </div>
+
+                <div class="stat-card" style="cursor: pointer;" onclick="exportPostsPDF()">
+                    <span class="material-icons stat-icon">picture_as_pdf</span>
+                    <div class="stat-label" style="margin-top: 16px;">Tweet raporu (PDF)</div>
+                </div>
+            </div>
+
+            <div id="export-result" style="margin-top: 20px;"></div>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script>const DEFAULT_AVATAR = 'img/avatar.svg';</script>
+<script src="js/admin.js"></script>
+<script src="js/admin-batch.js"></script>
+</body>
+</html>

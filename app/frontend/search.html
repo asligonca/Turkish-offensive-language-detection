@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keşfet / X</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+<div class="container">
+    <div class="sidebar" id="app-sidebar" data-active="search"></div>
+
+    <div class="main">
+        <div class="header">
+            <div class="search-box" style="flex: 1; background: #eff3f4; margin: 0;">
+                <span class="material-icons" style="color:#536471">search</span>
+                <input type="text" id="main-search-input" placeholder="Ara" style="flex: 1;">
+            </div>
+        </div>
+
+        <div class="profile-tabs" style="margin: 0;">
+            <div class="tab active" onclick="searchTab('tweets', this)">Tweetler</div>
+            <div class="tab" onclick="searchTab('users', this)">Kişiler</div>
+        </div>
+
+        <div id="search-results">
+            <div style="text-align: center; padding: 40px; color: #536471;">
+                <span class="material-icons" style="font-size: 48px;">search</span>
+                <p style="margin-top: 12px;">Kişi, konu veya kelime arayın</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="right-sidebar">
+        <div class="widget" style="background: #f7f9f9; border-radius: 16px; padding: 16px; margin-top: 16px;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 16px;">Sizin için gündem</h3>
+            <div style="color: #536471; font-size: 15px; padding: 12px 0;">
+                Discover what's trending
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/home.js"></script>
+<script src="js/search.js"></script>
+</body>
+</html>

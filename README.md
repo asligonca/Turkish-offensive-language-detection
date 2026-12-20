@@ -98,6 +98,8 @@ flowchart LR
 
 ## Uygulama Mimarisi
 
+Uygulamanın kendisi, kurulumu ve ekran görüntüleri: [app/README.md](app/README.md).
+
 ```mermaid
 flowchart LR
     U["Kullanıcı"] -->|metin / dosya| W["Web Arayüzü"]

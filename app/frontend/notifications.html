@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bildirimler / X</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="icon" href="data:,">
+    <style>
+        .notification-item {
+            padding: 16px;
+            border-bottom: 1px solid #eff3f4;
+            display: flex;
+            gap: 12px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+            position: relative;
+        }
+
+        .notification-item:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        .notification-item.unread {
+            background-color: rgba(29, 155, 240, 0.05);
+        }
+
+        .notification-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .notification-icon.like {
+            background-color: rgba(249, 24, 128, 0.1);
+            color: #f91880;
+        }
+
+        .notification-icon.follow {
+            background-color: rgba(29, 155, 240, 0.1);
+            color: #1d9bf0;
+        }
+
+        .notification-icon.retweet {
+            background-color: rgba(0, 186, 124, 0.1);
+            color: #00ba7c;
+        }
+
+        .notification-content {
+            flex: 1;
+        }
+
+        .notification-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .notification-text {
+            color: #0f1419;
+            font-size: 15px;
+            line-height: 20px;
+            margin-bottom: 4px;
+        }
+
+        .notification-text .username {
+            font-weight: 700;
+            color: #0f1419;
+        }
+
+        .notification-time {
+            color: #536471;
+            font-size: 14px;
+        }
+
+        .notification-post-preview {
+            margin-top: 8px;
+            padding: 8px 12px;
+            background-color: rgba(0, 0, 0, 0.03);
+            border-radius: 8px;
+            color: #536471;
+            font-size: 14px;
+        }
+
+        .unread-badge {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 8px;
+            height: 8px;
+            background-color: #1d9bf0;
+            border-radius: 50%;
+        }
+
+        .notification-tabs {
+            display: flex;
+            border-bottom: 1px solid #eff3f4;
+        }
+
+        .notification-tab {
+            flex: 1;
+            text-align: center;
+            padding: 16px;
+            font-weight: 700;
+            color: #536471;
+            cursor: pointer;
+            position: relative;
+            transition: background-color 0.2s;
+        }
+
+        .notification-tab:hover {
+            background-color: rgba(0, 0, 0, 0.03);
+        }
+
+        .notification-tab.active {
+            color: #0f1419;
+        }
+
+        .notification-tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 4px;
+            background-color: #1d9bf0;
+            border-radius: 2px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 40px;
+            color: #536471;
+        }
+
+        .empty-state .material-icons {
+            font-size: 64px;
+            color: #eff3f4;
+            margin-bottom: 16px;
+        }
+
+        .empty-state h3 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #0f1419;
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div class="sidebar" id="app-sidebar" data-active="notifications"></div>
+
+
+    <div class="main">
+        <div class="header">
+            <h2>Bildirimler</h2>
+        </div>
+
+        <div class="notification-tabs">
+            <div class="notification-tab active" onclick="switchNotificationTab('all', this)">Tümü</div>
+            <div class="notification-tab" onclick="switchNotificationTab('mentions', this)">Bahsedenler</div>
+        </div>
+
+        <div id="notifications-container">
+            <div style="text-align: center; padding: 40px; color: #536471;">
+                <span class="material-icons" style="font-size: 48px;">hourglass_empty</span>
+                <p>Bildirimler yükleniyor…</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="right-sidebar">
+        <div class="search-box">
+            <span class="material-icons" style="color:#536471">search</span>
+            <input type="text" class="search-input" placeholder="Ara">
+        </div>
+
+        <div class="widget" style="background: #f7f9f9; border-radius: 16px; padding: 16px; margin-top: 16px;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 16px;">Gündem</h3>
+            <div style="padding: 12px 0; color: #536471; font-size: 13px;">
+                <div style="color: #0f1419; font-weight: 700; font-size: 15px; margin-top: 4px;">Hoş geldiniz</div>
+                <div style="font-size: 13px; margin-top: 2px;">Neler olduğunu paylaşın</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/notifications.js"></script>
+</body>
+</html>

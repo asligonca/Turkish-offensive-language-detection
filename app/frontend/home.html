@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ana sayfa / X</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profile.css">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <link rel="stylesheet" href="css/features.css">
+    <link rel="icon" href="data:,">
+</head>
+<body>
+<div class="container">
+
+    <div class="sidebar" id="app-sidebar" data-active="home"></div>
+
+
+    <div class="main">
+        <div class="header">
+            <h2>Ana sayfa</h2>
+        </div>
+
+        <div class="profile-tabs" style="margin: 0;">
+            <div class="tab active" onclick="switchFeedTab('foryou', this)">Akış</div>
+            <div class="tab" onclick="switchFeedTab('following', this)">Takip Ettiklerim</div>
+        </div>
+
+        <div class="composer">
+            <img src="img/avatar.svg" class="user-avatar-sm my-avatar">
+            <div style="width: 100%;">
+                <textarea id="tweet-input" placeholder="Neler oluyor?" rows="3"></textarea>
+                <div id="media-preview"></div>
+                <div class="composer-tools">
+                    <div>
+                        <label for="file-upload" class="tool-icon material-icons" title="Fotoğraf veya video ekle">image</label>
+                        <input type="file" id="file-upload" hidden accept="image/*,video/*">
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 12px;">
+                        <span id="char-counter" style="color: #536471; font-size: 13px;">0/280</span>
+                        <button id="tweet-submit" class="post-btn-sm">Paylaş</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="feed">
+            <div style="text-align: center; padding: 40px; color: #536471;">
+                <span class="material-icons" style="font-size: 48px;">hourglass_empty</span>
+                <p>Tweetler yükleniyor…</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="right-sidebar">
+        <div class="search-box">
+            <span class="material-icons" style="color:#536471">search</span>
+            <input type="text" class="search-input" placeholder="Ara">
+        </div>
+        <div class="widget mini-analyze" style="background: #f7f9f9; border-radius: 16px; padding: 16px; margin-top: 16px;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 6px;">Modeli dene</h3>
+            <p class="muted" style="font-size:14px; margin-bottom:10px">Bir tweet metni ya da x.com linki yapıştırın.</p>
+            <textarea id="mini-analyze-input" placeholder="Metin veya https://x.com/…/status/…" aria-label="Analiz edilecek tweet"></textarea>
+            <div class="row">
+                <a href="analyze.html">Ayrıntılı analiz</a>
+                <button class="post-btn-sm" id="mini-analyze-btn" onclick="miniAnalyze()" style="opacity:1; pointer-events:auto">Analiz et</button>
+            </div>
+            <div class="mini-result" id="mini-analyze-result" aria-live="polite"></div>
+        </div>
+
+
+        <div class="widget" style="background: #f7f9f9; border-radius: 16px; padding: 20px; margin-top: 16px;">
+            <h3 style="font-size: 20px; font-weight: 800; margin-bottom: 20px;">Kimi takip etmeli</h3>
+            <div id="who-to-follow">
+                <div style="text-align: center; padding: 20px; color: #536471;">
+                    Öneriler yükleniyor…
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div id="tweet-modal" class="modal" style="display: none;">
+    <div class="modal-overlay" onclick="closeTweetModal()"></div>
+    <div class="modal-box">
+        <div class="modal-header">
+            <button onclick="closeTweetModal()" class="modal-close-btn">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <div class="modal-body">
+            <div style="display: flex; gap: 12px;">
+                <img src="img/avatar.svg" class="user-avatar-sm my-avatar">
+                <div style="flex: 1;">
+                    <textarea id="modal-tweet-input" placeholder="Neler oluyor?" rows="5" style="width: 100%; background: transparent; border: none; color: #0f1419; font-size: 20px; outline: none; resize: none; font-family: inherit;"></textarea>
+                    <div id="modal-media-preview"></div>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px solid #eff3f4;">
+                <label for="modal-file-upload" class="material-icons" style="color: #1d9bf0; cursor: pointer; font-size: 20px;">image</label>
+                <input type="file" id="modal-file-upload" hidden accept="image/*,video/*">
+                <button id="modal-tweet-submit" class="post-btn-sm" style="opacity: 1; pointer-events: auto;">Paylaş</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/shell.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

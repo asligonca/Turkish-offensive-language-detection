@@ -1,0 +1,66 @@
+{
+  "model": "dbmdz/electra-base-turkish-cased-discriminator",
+  "agirlik": "agirliksiz",
+  "kaynak": "Berkay, kilitli test (bolme.pkl), bir kez ölçüldü",
+  "test_satir": 17255,
+  "macro_f1": 0.759,
+  "ikili_macro_f1": 0.8948,
+  "not": "Final model fold 0-4'ün tamamıyla (yok azaltılmış, 49.652 satır) eğitildi.",
+  "sinif": {
+    "yok": {
+      "n": 9969,
+      "precision": 0.964,
+      "recall": 0.896,
+      "f1": 0.9288
+    },
+    "hedefsiz_kufur": {
+      "n": 2421,
+      "precision": 0.803,
+      "recall": 0.828,
+      "f1": 0.8155
+    },
+    "tck125_sovme": {
+      "n": 4096,
+      "precision": 0.791,
+      "recall": 0.886,
+      "f1": 0.836
+    },
+    "tck106_tehdit": {
+      "n": 548,
+      "precision": 0.675,
+      "recall": 0.858,
+      "f1": 0.7556
+    },
+    "tck216_asagilama": {
+      "n": 221,
+      "precision": 0.476,
+      "recall": 0.443,
+      "f1": 0.459
+    }
+  },
+  "karisiklik_matrisi": "Berkay'ın reposunda: results/grafikler/electra_karisiklik_matrisi.png",
+  "politika_kurallari": {
+    "kaynak": "Berkay, electra_test_olasiliklar.csv (fp16; macro-F1 0.7585, rapor 0.7590)",
+    "tehdit_argmax": {
+      "n": 696,
+      "precision": 0.675,
+      "yakalanan": "470/548"
+    },
+    "tehdit_gizle_0.85": {
+      "n": 494,
+      "precision": 0.779,
+      "yakalanan": "385/548",
+      "yanlis_gizlenen": {
+        "toplam": 109,
+        "yok": 79,
+        "tck125_sovme": 26
+      }
+    },
+    "guven_alti_0.53": {
+      "n": 285,
+      "oran": 0.017,
+      "dogruluk": 0.41,
+      "geri_kalan_dogruluk": 0.885
+    }
+  }
+}

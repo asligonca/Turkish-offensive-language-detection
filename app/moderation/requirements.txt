@@ -1,0 +1,5 @@
+fastapi>=0.115
+uvicorn>=0.30
+torch>=2.4
+transformers>=5.0
+emoji>=2.12
