@@ -32,7 +32,8 @@ Bütün modeller aynı bölmeyle (`bolme.pkl`) eğitildi ve aynı kilitli test s
 
 | Model | Macro-F1 | İkili F1 | yok | hedefsiz | sövme | tehdit | 216 |
 |---|---|---|---|---|---|---|---|
-| **ELECTRA (ağırlıksız)** | **0,759** | **0,895** | 0,929 | 0,816 | 0,836 | 0,756 | 0,459 |
+| **Ensemble (6 transformer, eşit ağırlık)** | **0,768** | **0,901** | 0,933 | 0,831 | 0,848 | 0,753 | 0,476 |
+| ELECTRA (ağırlıksız) | 0,759 | 0,895 | 0,929 | 0,816 | 0,836 | 0,756 | 0,459 |
 | ELECTRA mC4 (focal) | 0,754 | 0,894 | 0,928 | 0,817 | 0,834 | 0,757 | 0,435 |
 | BERTurk uncased (focal) | 0,751 | 0,894 | 0,927 | 0,818 | 0,835 | 0,737 | 0,438 |
 | BERTurk (karekök balanced) | 0,742 | 0,885 | 0,919 | 0,811 | 0,827 | 0,700 | 0,454 |
@@ -43,6 +44,7 @@ Bütün modeller aynı bölmeyle (`bolme.pkl`) eğitildi ve aynı kilitli test s
 
 Ayrıntılı kayıtlar: [results/deney_gunlugu.csv](results/deney_gunlugu.csv) ve [calisma_dogan/SONUCLAR.md](calisma_dogan/SONUCLAR.md).
 
+- Altı transformer modelinin olasılıklarının eşit ağırlıklı ortalaması (önceden belirlenmiş kural, ağırlık araması yok) en iyi tek modeli 0,9 puan geçti.
 - İnce ayarlı transformer modelleri klasik modellerden yaklaşık 5–6 puan daha iyi.
 - En zor sınıf `tck216_asagilama`. Bütün modellerde gerçek 216 satırlarının yaklaşık %40'ı sövme diye tahmin ediliyor.
 - Uncased sürümler tutarlı bir fark yaratmadı: BERTurk'te +0,009, ELECTRA mC4'te −0,018. Küçük harfli metni cased modele vermenin etkisi küçük.
@@ -74,7 +76,7 @@ flowchart LR
 
 **Etiket kalitesi:**
 - **Kappa seti (100 satır):** Berkay ile LLM etiketleri arasında κ = 0,82, Doğan ile LLM etiketleri arasında κ = 0,57 çıktı.
-- **İnsan kontrol seti (300 satır, eğitimde kullanılmadı):** İnsan ile LLM etiketleri arasında κ = 0,56 çıktı. Ayrışmanın büyük kısmı hafif küçümseme ifadelerinden geliyor: LLM bunlara "sövme", insan "yok" dedi.
+- **İnsan kontrol seti (300 satır, eğitimde kullanılmadı):** İnsan ile LLM etiketleri arasında κ = 0,56 çıktı. Modeller insan etiketine göre neredeyse LLM kadar başarılı: en iyi model ELECTRA macro-F1 0,64 (LLM 0,64, LogReg 0,56). Ayrışmanın büyük kısmı hafif küçümseme ifadelerinden geliyor: LLM bunlara "sövme", insan "yok" dedi.
 
 ---
 
@@ -86,6 +88,7 @@ flowchart LR
     X --> V["BERTurk [CLS] vektörü + MLP<br/>SMOTE / ADASYN"]
     X --> T["İnce ayarlı transformerlar<br/>BERTurk · ELECTRA · ELECTRA mC4 · TurkishBERTweet<br/>+ BERTurk ve mC4 uncased"]
     K & V & T --> C["Karşılaştırma<br/>kilitli test"]
+    T --> E["Ensemble<br/>6 modelin eşit ağırlıklı ortalaması"]
 ```
 
 **Transformer ayarları:** HF Trainer, en fazla 3 epoch, early stopping (patience 1), max_len 128, batch 32, fp16, seed 42. Öğrenme oranı BERTurk ve TurkishBERTweet için 2e-5, ELECTRA modelleri için 5e-5.
@@ -148,6 +151,7 @@ CLAUDE.md       Proje kuralları
 | `notebooks/05c_electra_mc4.ipynb` | ELECTRA mC4 |
 | `notebooks/05d_berturk_uncased.ipynb` | BERTurk uncased |
 | `notebooks/05e_electra_mc4_uncased.ipynb` | ELECTRA mC4 uncased |
+| `notebooks/07_kontrol_ensemble.ipynb` | Kontrol seti değerlendirmesi ve ensemble (eğitim yok) |
 | `calisma_dogan/06_mlp_smote.ipynb` | BERTurk [CLS] + MLP + SMOTE / ADASYN |
 
 ---

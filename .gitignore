@@ -19,3 +19,6 @@ kappa_seti*
 # Python / Jupyter
 __pycache__/
 .ipynb_checkpoints/
+
+!results/kontrol_seti_model_skorlari.csv
+!results/kontrol_seti_tahminleri.csv
