@@ -1,23 +1,49 @@
 # Türkçe Saldırgan Dil Tespiti
 
-**Sosyal medya metinlerinde Türkçe hakaret tespiti: TCK 125 bağlamında ön inceleme ve içerik moderasyonu prototipi**
+**Sosyal medya metinlerinde Türkçe saldırgan dil tespiti: TCK 106, 125 ve 216 bağlamında ön inceleme ve içerik moderasyonu prototipi**
 
 ---
 
 ## Proje Hakkında
 
-Trakya Üniversitesi Makine Öğrenmesi dersi projesidir. Türkçe sosyal medya metinlerinde saldırgan dil, Türk Ceza Kanunu'nun **TCK 106 (tehdit)**, **TCK 125 (hakaret)** ve **TCK 216 (halkı aşağılama)** maddelerine göre **5 sınıfta** tespit edilir: `yok`, `hedefsiz_kufur`, `tck125_sovme`, `tck106_tehdit`, `tck216_asagilama`. Veri ayrıntıları için bkz. [data/README.md](data/README.md), etiketleme kuralları için [docs/etiketleme_kurallari.md](docs/etiketleme_kurallari.md).
-
-> **Not:** Başlangıçta 2 sınıflı (Hakaret/Temiz) planlanmıştı; TCK'ya göre 5 sınıfa geçildi, ikili sonuç (offensive/not_offensive) 5 sınıftan türetiliyor. Aşağıdaki 2 sınıflı tablo bu ilk planı gösterir.
-
-Türkçe bir metnin (gönderi, yorum, mesaj) **hakaret** içerip içermediğini tahmin eden, platformdan bağımsız bir sınıflandırma sistemi. Her metin için sınıf, olasılık değeri ve karara etki eden kelimeler gösterilir.
+Bu proje Trakya Üniversitesi Makine Öğrenmesi dersi için hazırlandı. Türkçe sosyal medya metinleri, Türk Ceza Kanunu'nun üç maddesine göre **5 sınıfa** ayrılır: **TCK 106 (tehdit)**, **TCK 125 (hakaret)** ve **TCK 216 (halkı aşağılama)**.
 
 | Sınıf | Tanım |
 |---|---|
-| **Hakaret** | Belirli bir kişiye yönelik onur kırıcı, aşağılayıcı ifadeler |
-| **Temiz** | Hakaret veya saldırgan unsur içermeyen metinler |
+| `tck106_tehdit` | Bir kişiyi canına, bedenine veya malına zarar vermekle tehdit etme |
+| `tck125_sovme` | Belirli bir kişiye onur kırıcı sözlerle sövme |
+| `tck216_asagilama` | Halkın bir kesimini etnik köken, din, mezhep, cinsiyet, bölge veya sosyal sınıf nedeniyle aşağılama |
+| `hedefsiz_kufur` | Kimseye yönelmeyen, ünlem olarak ya da bir durum hakkında kullanılan küfür |
+| `yok` | Hakaret, tehdit veya küfür yok |
 
-> **Uyarı:** Bu sistem bir **karar destek aracıdır**. Çıktısı hukuki değerlendirme yerine geçmez; yalnızca *hakaret unsuru taşıma olasılığını* gösterir. Suç olup olmadığına yargı makamları karar verir.
+İkili sonuç (offensive / not_offensive) 5 sınıftan türetilir. Tehdit, sövme ve 216 → offensive. Hedefsiz küfür ve yok → not_offensive.
+
+> **Not:** Başlangıçta 2 sınıflı (Hakaret/Temiz) bir sistem planlanmıştı. Proje TCK maddelerine göre 5 sınıfa geçti. `tck125_isnat` sınıfında çok az örnek (562) olduğu için bu sınıf çıkarıldı.
+
+Veri ayrıntıları için bkz. [data/README.md](data/README.md). Etiketleme kuralları için bkz. [docs/etiketleme_kurallari.md](docs/etiketleme_kurallari.md).
+
+> **Uyarı:** Bu sistem bir **karar destek aracıdır**. Etiketler hukuki bir değerlendirme değildir; metnin içeriğine göre verilir. Bir ifadenin suç olup olmadığına yargı makamları karar verir.
+
+---
+
+## Sonuçlar (kilitli test seti, 17.255 satır)
+
+Bütün modeller aynı bölmeyle (`bolme.pkl`) eğitildi ve aynı kilitli test setinde bir kez değerlendirildi. Ana metrik **5 sınıf macro-F1**'dir.
+
+| Model | Macro-F1 | İkili F1 | yok | hedefsiz | sövme | tehdit | 216 |
+|---|---|---|---|---|---|---|---|
+| **ELECTRA (ağırlıksız)** | **0,759** | **0,895** | 0,929 | 0,816 | 0,836 | 0,756 | 0,459 |
+| ELECTRA mC4 (focal) | 0,754 | 0,894 | 0,928 | 0,817 | 0,834 | 0,757 | 0,435 |
+| BERTurk (karekök balanced) | 0,742 | 0,885 | 0,919 | 0,811 | 0,827 | 0,700 | 0,454 |
+| TurkishBERTweet (ağırlıksız) | 0,739 | 0,885 | 0,923 | 0,803 | 0,819 | 0,742 | 0,410 |
+| TF-IDF + LogReg | 0,692 | 0,857 | 0,912 | 0,771 | 0,772 | 0,682 | 0,322 |
+| BERTurk [CLS] + MLP + ADASYN | 0,582 | 0,790 | 0,836 | 0,563 | 0,680 | 0,576 | 0,254 |
+
+Ayrıntılı kayıtlar: [results/deney_gunlugu.csv](results/deney_gunlugu.csv) ve [calisma_dogan/SONUCLAR.md](calisma_dogan/SONUCLAR.md).
+
+- İnce ayarlı transformer modelleri klasik modellerden yaklaşık 5–6 puan daha iyi.
+- En zor sınıf `tck216_asagilama`. Bütün modellerde gerçek 216 satırlarının yaklaşık %40'ı sövme diye tahmin ediliyor.
+- Her modelde doğrulama ve test skorları birbirine yakın. Bu, bölmede sızıntı olmadığını gösteriyor.
 
 ---
 
@@ -25,38 +51,27 @@ Türkçe bir metnin (gönderi, yorum, mesaj) **hakaret** içerip içermediğini 
 
 ```mermaid
 flowchart LR
-    A["Veri<br/>Hazır setler + Toplanan veri"] --> B["Etiket<br/>Birleştirme"]
-    B --> C["Önişleme<br/>Normalizasyon"]
-    C --> D["Metin<br/>Temsili"]
-    D --> E["Model<br/>Eğitimi"]
-    E --> F["Değerlendirme"]
-    F --> G["API + Web<br/>Arayüzü"]
+    A["Veri toplama<br/>X (Twitter), Ekşi Sözlük"] --> B["Anonimleştirme<br/>@kullanıcı → [USER]"]
+    B --> C["Etiketleme<br/>TCK kuralları + insan kontrolü"]
+    C --> D["Önişleme<br/>clean_text"]
+    D --> E["Bölme<br/>bolme.pkl"]
+    E --> F["Model eğitimi"]
+    F --> G["Değerlendirme<br/>kilitli test"]
+    G --> H["API + Web arayüzü"]
 ```
 
 ---
 
 ## Veri
 
-```mermaid
-flowchart TB
-    subgraph H["Hazır Veri Setleri"]
-        O["OffensEval 2020 TR"]
-        T["TROff"]
-        M["Türkçe Nefret Söylemi 2"]
-        G["Guardrail-TR"]
-    end
-    subgraph K["Toplanan Veri"]
-        S["X (Twitter) API / YouTube API / Scraping"] --> L["Ekip tarafından<br/>elle etiketleme"]
-    end
-    H --> U["Ortak Etiket Şeması"]
-    L --> U
-    U --> D["Hakaret / Temiz"]
-```
+- **88.517 satır** (`birlesik_dataset.csv`, Drive'da tutulur). Yeni toplanan veri ile önceki `tr_offensive_raw` etiketleri birleştirildi.
+- Veri platformların kullanım koşullarına uygun olarak toplandı ve yalnızca herkese açık içerik alındı. Kullanıcı adları `[USER]` / `@username` ile maskelendi, kimlik bilgisi tutulmadı.
+- **Bölme:** Neredeyse aynı metinler aynı grupta tutuldu (StratifiedGroupKFold). Sonuçta 70.455 satırlık eğitim seti (5 fold) ve 17.255 satırlık kilitli test seti oluştu.
+- **Eğitimde `yok` sınıfı:** 40.803 satırdan 20.000'e indirildi ([results/egitim_yok20k_indeksler.csv](results/egitim_yok20k_indeksler.csv)). Test setine dokunulmadı.
 
-- Veri toplamada platformların kullanım koşullarına uyulur, yalnızca herkese açık içerik alınır.
-- Kullanıcı adı, profil bilgisi ve kişisel veri **tutulmaz**.
-
-**Önişleme:** URL ve @kullanıcı temizliği, Türkçe kurallara uygun küçük harfe çevirme (İ/ı), uzatılmış harflerin kısaltılması, gizlenmiş küfür yazımlarının normalizasyonu, tekrar eden kayıtların silinmesi.
+**Etiket kalitesi:**
+- **Kappa seti (100 satır):** Berkay ile LLM etiketleri arasında κ = 0,82, Doğan ile LLM etiketleri arasında κ = 0,57 çıktı.
+- **İnsan kontrol seti (300 satır, eğitimde kullanılmadı):** İnsan ile LLM etiketleri arasında κ = 0,56 çıktı. Ayrışmanın büyük kısmı hafif küçümseme ifadelerinden geliyor: LLM bunlara "sövme", insan "yok" dedi.
 
 ---
 
@@ -64,15 +79,17 @@ flowchart TB
 
 ```mermaid
 flowchart LR
-    X["Metin"] --> M1["Baseline<br/>TF-IDF + Lojistik Regresyon"]
-    X --> M2["MLP"]
-    X --> M3["1D CNN"]
-    X --> M4["BiLSTM / GRU"]
-    X --> M5["BERTurk"]
-    M1 & M2 & M3 & M4 & M5 --> C["Karşılaştırma"]
+    X["Metin"] --> K["Klasik modeller<br/>TF-IDF + NB / ağaçlar / LogReg"]
+    X --> V["BERTurk [CLS] vektörü + MLP<br/>SMOTE / ADASYN"]
+    X --> T["İnce ayarlı transformerlar<br/>BERTurk · ELECTRA · ELECTRA mC4 · TurkishBERTweet"]
+    K & V & T --> C["Karşılaştırma<br/>kilitli test"]
 ```
 
-**Ana metrik:** Macro F1. Ayrıca Precision, Recall, Hakaret sınıfı F1, ROC-AUC / PR-AUC ve karışıklık matrisi raporlanır.
+**Transformer ayarları:** HF Trainer, en fazla 3 epoch, early stopping (patience 1), max_len 128, batch 32, fp16, seed 42. Öğrenme oranı BERTurk ve TurkishBERTweet için 2e-5, ELECTRA modelleri için 5e-5.
+
+**Sınıf dengesizliği:** Her model için dört ağırlık yöntemi denendi: ağırlıksız, balanced, karekök balanced ve focal loss (γ=2). Seçim fold 0 doğrulama setinde yapıldı.
+
+**Metrikler:** 5 sınıf macro-F1 (ana metrik), ikili macro-F1, sınıf bazında F1, karışıklık matrisi.
 
 ---
 
@@ -89,7 +106,7 @@ flowchart LR
 
 **Ekranlar:** Metin Analizi, Toplu Analiz, Model Karşılaştırma, Hakkında / Uyarı
 
-Yalnızca Türkçe metinler desteklenir. Sistem platformları otomatik taramaz, girilen metinler saklanmaz.
+Yalnızca Türkçe metinler desteklenir. Sistem platformları otomatik taramaz ve girilen metinler saklanmaz.
 
 ---
 
@@ -97,23 +114,34 @@ Yalnızca Türkçe metinler desteklenir. Sistem platformları otomatik taramaz, 
 
 | Üye | Birincil Odak |
 |---|---|
-| **Aslı Gonca** | Klasik modeller + arayüz (API, web arayüzü, açıklanabilirlik, deploy) |
-| **Berkay Gündoğan** | BERTurk + elle kontrol seti (hiperparametre optimizasyonu, karşılaştırma, hata analizi) |
-| **Doğan Orhun Tokdemir** | Veri (toplama, etiketleme, önişleme, etiket birleştirme) + MLP |
+| **Aslı Gonca** | Klasik modeller, veri birleştirme ve bölme, arayüz (API, web arayüzü, açıklanabilirlik, deploy) |
+| **Berkay Gündoğan** | Transformer modelleri (BERTurk, ELECTRA, TurkishBERTweet), hiperparametreler, karşılaştırma, hata analizi, etiket kontrol setleri |
+| **Doğan Orhun Tokdemir** | Veri toplama aracı, etiketleme, önişleme, BERTurk vektörü + MLP + SMOTE/ADASYN |
 
 ---
 
 ## Klasör Yapısı
 
 ```
-app/        Web arayüzü ve API
-data/       Veri notları ve etiket inceleme dosyaları (data/README.md)
-docs/       Etiketleme kuralları
-notebooks/  Eğitim ve analiz defterleri
-results/    Deney günlüğü, indeksler, grafikler/
-scripts/    Yardımcı betikler (etiketleme vb.)
-CLAUDE.md   Proje kuralları
+app/            Web arayüzü ve API
+calisma_dogan/  BERTurk [CLS] + MLP, SMOTE / ADASYN denemeleri
+data/           Veri notları ve etiket inceleme dosyaları (data/README.md)
+docs/           Etiketleme kuralları
+notebooks/      Eğitim defterleri
+results/        Deney günlüğü, indeksler, hata analizleri, grafikler/
+scripts/        Yardımcı betikler (etiketleme vb.)
+CLAUDE.md       Proje kuralları
 ```
+
+**Notebook'lar:**
+
+| Dosya | Model |
+|---|---|
+| `notebooks/04_berturk.ipynb` | BERTurk (diğer transformer defterlerinin şablonu) |
+| `notebooks/05_electra.ipynb` | ELECTRA |
+| `notebooks/05b_turkishbertweet_ortak.ipynb` | TurkishBERTweet |
+| `notebooks/05c_electra_mc4.ipynb` | ELECTRA mC4 |
+| `calisma_dogan/06_mlp_smote.ipynb` | BERTurk [CLS] + MLP + SMOTE / ADASYN |
 
 ---
 
@@ -125,4 +153,6 @@ CLAUDE.md   Proje kuralları
 4. [Mayda, Diri, Dalyan (2021) – Türkçe Tweetler Üzerinde Nefret Söylemi Tespiti](https://dergipark.org.tr/tr/download/article-file/1664504)
 5. [Guardrail-TR (YTÜ-CE-COSMOS)](https://huggingface.co/datasets/ytu-ce-cosmos/guardrail-tr)
 6. [Şeker vd. (2025) – HATECAT-TR, Findings of EMNLP 2025](https://aclanthology.org/2025.findings-emnlp.1393.pdf)
-
+7. [BERTurk – dbmdz/bert-base-turkish-cased](https://huggingface.co/dbmdz/bert-base-turkish-cased)
+8. [Turkish ELECTRA – dbmdz/electra-base-turkish-cased-discriminator](https://huggingface.co/dbmdz/electra-base-turkish-cased-discriminator)
+9. [TurkishBERTweet – VRLLab/TurkishBERTweet](https://huggingface.co/VRLLab/TurkishBERTweet)
