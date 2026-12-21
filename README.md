@@ -20,6 +20,8 @@ Bu proje Trakya Üniversitesi Makine Öğrenmesi dersi için hazırlandı. Türk
 
 > **Not:** Başlangıçta 2 sınıflı (Hakaret/Temiz) bir sistem planlanmıştı. Proje TCK maddelerine göre 5 sınıfa geçti. `tck125_isnat` sınıfında çok az örnek (562) olduğu için bu sınıf çıkarıldı.
 
+**Proje raporu:** [rapor/ProjeRaporu_TurkceSaldirganDilTespiti.docx](rapor/ProjeRaporu_TurkceSaldirganDilTespiti.docx) · **Sunum:** [rapor/Sunum_TurkceSaldirganDilTespiti.pdf](rapor/Sunum_TurkceSaldirganDilTespiti.pdf)
+
 Veri ayrıntıları için bkz. [data/README.md](data/README.md). Etiketleme kuralları için bkz. [docs/etiketleme_kurallari.md](docs/etiketleme_kurallari.md).
 
 > **Uyarı:** Bu sistem bir **karar destek aracıdır**. Etiketler hukuki bir değerlendirme değildir; metnin içeriğine göre verilir. Bir ifadenin suç olup olmadığına yargı makamları karar verir.
@@ -133,6 +135,7 @@ Uygulamada ELECTRA kullanılır (ensemble 6 model ve 6 kat işlem demek). 15 kab
 
 ```
 app/            Web arayüzü, moderasyon servisi, kabul testleri
+rapor/          Proje raporu (Word) ve sunum (PDF)
 calisma_asli/   Klasik modeller ve ön deneyler
 calisma_dogan/  BERTurk [CLS] + MLP, SMOTE / ADASYN denemeleri
 data/           Veri notları ve etiket inceleme dosyaları (data/README.md)
