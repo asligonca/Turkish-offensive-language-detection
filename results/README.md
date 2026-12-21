@@ -16,5 +16,6 @@
   - `<model>_epoch_<yöntem>.png`: 4 ağırlık yönteminin epoch bazında loss ve F1 eğrileri.
   - `<model>_epoch_final.png`: Final eğitimin loss eğrisi. Final eğitimde doğrulama seti olmadığı için F1 paneli boş.
   - `<model>_karisiklik_matrisi.png`: Kilitli test karışıklık matrisi (`ensemble_karisiklik_matrisi.png` dahil).
+- `grafikler/SHAP/`: ELECTRA kararlarının SHAP açıklamaları (7 örnek) ve `ozet.csv` (örnek, tahmin, olasılık). Notebook: [../notebooks/08_shap_aciklanabilirlik.ipynb](../notebooks/08_shap_aciklanabilirlik.ipynb).
 
 Doğan'ın MLP + SMOTE / ADASYN sonuçları ayrı klasörde: [../calisma_dogan/results/](../calisma_dogan/results/).

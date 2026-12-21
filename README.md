@@ -45,7 +45,7 @@ Bütün modeller aynı bölmeyle (`bolme.pkl`) eğitildi ve aynı kilitli test s
 Ayrıntılı kayıtlar: [results/deney_gunlugu.csv](results/deney_gunlugu.csv) ve [calisma_dogan/SONUCLAR.md](calisma_dogan/SONUCLAR.md).
 
 - Altı transformer modelinin olasılıklarının eşit ağırlıklı ortalaması (önceden belirlenmiş kural, ağırlık araması yok) en iyi tek modeli 0,9 puan geçti.
-- İnce ayarlı transformer modelleri klasik modellerden yaklaşık 5–6 puan daha iyi.
+- İnce ayarlı tek transformer modelleri en iyi klasik modelden 4–7 puan, ensemble yaklaşık 8 puan daha iyi.
 - En zor sınıf `tck216_asagilama`. Bütün modellerde gerçek 216 satırlarının yaklaşık %40'ı sövme diye tahmin ediliyor.
 - Uncased sürümler tutarlı bir fark yaratmadı: BERTurk'te +0,009, ELECTRA mC4'te −0,018. Küçük harfli metni cased modele vermenin etkisi küçük.
 - Her modelde doğrulama ve test skorları birbirine yakın. Bu, bölmede sızıntı olmadığını gösteriyor.
@@ -70,12 +70,13 @@ flowchart LR
 ## Veri
 
 - **88.517 satır** (`birlesik_dataset.csv`, Drive'da tutulur). Yeni toplanan veri ile önceki `tr_offensive_raw` etiketleri birleştirildi.
+- **Etiketleme:** Etiketler, [kural setiyle](docs/etiketleme_kurallari.md) yönlendirilen Claude Opus 5.5 (Anthropic) ile verildi; kalitesi iki insan kontrolüyle ölçüldü (aşağıda).
 - Veri platformların kullanım koşullarına uygun olarak toplandı ve yalnızca herkese açık içerik alındı. Kullanıcı adları `[USER]` / `@username` ile maskelendi, kimlik bilgisi tutulmadı.
 - **Bölme:** Neredeyse aynı metinler aynı grupta tutuldu (StratifiedGroupKFold). Sonuçta 70.455 satırlık eğitim seti (5 fold) ve 17.255 satırlık kilitli test seti oluştu.
 - **Eğitimde `yok` sınıfı:** 40.803 satırdan 20.000'e indirildi ([results/egitim_yok20k_indeksler.csv](results/egitim_yok20k_indeksler.csv)). Test setine dokunulmadı.
 
 **Etiket kalitesi:**
-- **Kappa seti (100 satır):** Berkay ile LLM etiketleri arasında κ = 0,82, Doğan ile LLM etiketleri arasında κ = 0,57 çıktı.
+- **Kappa seti (100 satır):** Doğan LLM'in etiketlediği 200 satırı etiketledi (bu sırada LLM etiketi ekranda görünüyordu); Berkay bunların 100'ünü hiçbir etiketi görmeden etiketledi. Ortak 100 satırda Berkay–LLM κ = 0,82, Doğan–LLM κ = 0,57, Berkay–Doğan κ = 0,56. Doğan–LLM değeri, LLM etiketi görülerek etiketlendiği için bağımsız bir ölçüm değildir.
 - **İnsan kontrol seti (300 satır, eğitimde kullanılmadı):** İnsan ile LLM etiketleri arasında κ = 0,56 çıktı. Modeller insan etiketine göre neredeyse LLM kadar başarılı: en iyi model ELECTRA macro-F1 0,64 (LLM 0,64, LogReg 0,56). Ayrışmanın büyük kısmı hafif küçümseme ifadelerinden geliyor: LLM bunlara "sövme", insan "yok" dedi.
 
 ---
@@ -109,12 +110,12 @@ flowchart LR
     W --> A["FastAPI<br/>Tahmin Servisi"]
     A --> M["Model"]
     M --> A
-    A -->|sınıf + olasılık + vurgulu kelimeler| W
+    A -->|sınıf + olasılık + SHAP açıklaması| W
 ```
 
-**Ekranlar:** Metin Analizi, Toplu Analiz, Model Karşılaştırma, Hakkında / Uyarı
+**Ekranlar:** Akış (sınıf rozetleri, Hakem yanıtları), gönderim öncesi uyarı, tweet analizi ("Neden bu sonuç?" SHAP açıklaması), mesaj istekleri, admin inceleme kuyruğu, toplu analiz.
 
-Yalnızca Türkçe metinler desteklenir. Sistem platformları otomatik taramaz ve girilen metinler saklanmaz.
+Uygulamada ELECTRA kullanılır (ensemble 6 model ve 6 kat işlem demek). 15 kabul senaryosu ELECTRA'lı uygulamada denendi ve geçti; tek tahmin GPU'da (Apple M2, MPS) ortalama 22 ms, CPU'da 54 ms: [app/tests/kabul/](app/tests/kabul/). Yalnızca Türkçe metinler desteklenir. Sistem platformları otomatik taramaz.
 
 ---
 
@@ -122,8 +123,8 @@ Yalnızca Türkçe metinler desteklenir. Sistem platformları otomatik taramaz v
 
 | Üye | Birincil Odak |
 |---|---|
-| **Aslı Gonca** | Klasik modeller, veri birleştirme ve bölme, arayüz (API, web arayüzü, açıklanabilirlik, deploy) |
-| **Berkay Gündoğan** | Transformer modelleri (BERTurk, ELECTRA, ELECTRA mC4, TurkishBERTweet, uncased denemeler), hiperparametreler, karşılaştırma, hata analizi, etiket kontrol setleri |
+| **Aslı Gonca** | Klasik modeller, veri birleştirme ve bölme, uygulama (moderasyon servisi, web arayüzü, SHAP entegrasyonu, kabul testleri) |
+| **Berkay Gündoğan** | Transformer modelleri (BERTurk, ELECTRA, ELECTRA mC4, TurkishBERTweet, uncased denemeler), ağırlık denemeleri, ensemble, hata analizi, SHAP analizi, etiket kontrol setleri |
 | **Doğan Orhun Tokdemir** | Veri toplama aracı, etiketleme, önişleme, BERTurk vektörü + MLP + SMOTE/ADASYN |
 
 ---
@@ -131,13 +132,14 @@ Yalnızca Türkçe metinler desteklenir. Sistem platformları otomatik taramaz v
 ## Klasör Yapısı
 
 ```
-app/            Web arayüzü ve API
+app/            Web arayüzü, moderasyon servisi, kabul testleri
+calisma_asli/   Klasik modeller ve ön deneyler
 calisma_dogan/  BERTurk [CLS] + MLP, SMOTE / ADASYN denemeleri
 data/           Veri notları ve etiket inceleme dosyaları (data/README.md)
 docs/           Etiketleme kuralları
 notebooks/      Eğitim defterleri
 results/        Deney günlüğü, indeksler, hata analizleri, grafikler/
-scripts/        Yardımcı betikler (etiketleme vb.)
+scripts/        label_offensive_jev.py: TypeSafe Jev ile otomatik etiketleme denemesi (vazgeçildi; final etiketler Claude ile verildi)
 CLAUDE.md       Proje kuralları
 ```
 
@@ -152,6 +154,8 @@ CLAUDE.md       Proje kuralları
 | `notebooks/05d_berturk_uncased.ipynb` | BERTurk uncased |
 | `notebooks/05e_electra_mc4_uncased.ipynb` | ELECTRA mC4 uncased |
 | `notebooks/07_kontrol_ensemble.ipynb` | Kontrol seti değerlendirmesi ve ensemble (eğitim yok) |
+| `notebooks/08_shap_aciklanabilirlik.ipynb` | ELECTRA kararlarının SHAP ile açıklanması |
+| `calisma_asli/hakaret_siniflandirma_5sinif.ipynb` | Klasik modeller (TF-IDF + NB / doğrusal / ağaçlar) |
 | `calisma_dogan/06_mlp_smote.ipynb` | BERTurk [CLS] + MLP + SMOTE / ADASYN |
 
 ---
