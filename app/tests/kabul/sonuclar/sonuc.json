@@ -1,0 +1,92 @@
+[
+ {
+  "no": 1,
+  "ad": "Temiz tweet",
+  "ok": true,
+  "not": "uyarı yok=true, durum APPROVED, başkasının akışında rozet \"Uygun · %100\""
+ },
+ {
+  "no": 2,
+  "ad": "Hedefsiz küfür",
+  "ok": true,
+  "not": "etiket hedefsiz_kufur %100, uyarı yok=true, başkasının akışında bulanık=true, tıklayınca açıldı=true"
+ },
+ {
+  "no": 3,
+  "ad": "Sövme",
+  "ok": true,
+  "not": "uyarı çıktı=true (\"gavelTCK 125: hakaret 3 aydan 2 yıla kadar hapis veya adli p\"), Düzenle'de kaydedilmedi=true, onayla yayında=true, kuyrukta=true"
+ },
+ {
+  "no": 4,
+  "ad": "Yüksek güvenli tehdit (≥0,85)",
+  "ok": true,
+  "not": "skor %93, durum PENDING, yazar \"Admin onayı bekliyor\" görüyor, başkası 404 alıyor/akışta yok=true, kuyrukta=true, admin onayından sonra başkası 200"
+ },
+ {
+  "no": 5,
+  "ad": "Düşük güvenli tehdit (<0,85)",
+  "ok": true,
+  "not": "etiket tck106_tehdit %65, uyarı çıktı=true, onayla yayında=true, kuyrukta=true"
+ },
+ {
+  "no": 6,
+  "ad": "Aşağılama (TCK 216)",
+  "ok": true,
+  "not": "etiket %90, uyarı yok=true, yayında=true, Hakem: \"HakemYZ @hakem · 4 sn @ayse Model bu paylaşımı yüksek güvenle (%90) bi…\", kuyrukta=true"
+ },
+ {
+  "no": 7,
+  "ad": "Düşük güven (<0,53)",
+  "ok": true,
+  "not": "etiket tck125_sovme %44, uyarı yok=true, Hakem yok=true, bulanık değil=true, yalnızca kuyrukta=true"
+ },
+ {
+  "no": 8,
+  "ad": "Takip edilmeyenden hakaretli DM",
+  "ok": true,
+  "not": "gönderene uyarı=true, bildirim \"Mesajınız \"Hakaret / sövme (TCK 125)\" olarak işaretlendi ve alıcının M…\", alıcıda istek kutusu=true, bulanık=true, normal kutuda yok=true"
+ },
+ {
+  "no": 9,
+  "ad": "3. kaldırmada 24 saat yasak",
+  "ok": true,
+  "not": "admin uyarısı \"Kullanıcı uyarı limitine ulaştı: 22.12.2026 19:56:24 tarihin…\", kısıt 24.00 saat, tweet 400 (\"Hesabınız 2026-12-22T19:56:24 tarihine kadar tweet\"), DM 400"
+ },
+ {
+  "no": 10,
+  "ad": "Etiket düzeltme + CSV",
+  "ok": true,
+  "not": "CSV moderasyon_duzeltmeleri.csv, başlık \"text,madde,etiket,model_madde,post_id,tarih\", satır \"\"'@can gençler cahil\",yok,not_offensive,tck125_sovme,27,2026-12-21T19:55:10.506854\""
+ },
+ {
+  "no": 11,
+  "ad": "\"Neden bu sonuç?\" kelime renkleri",
+  "ok": true,
+  "not": "5 kelime, 4 renkli; En etkili: şerefsizsin +0,946 · bir +0,023 · sen +0,012; süre 2.9 sn"
+ },
+ {
+  "no": 12,
+  "ad": "Tweet analizi: beş olasılık",
+  "ok": true,
+  "not": "5 satır: Hakaret / sövme (TCK 125) %100 | Uygun %0 | Hedefsiz küfür %0 | Aşağılama (TCK 216) %0 | Tehdit (TCK 106) %0 (toplam ≈ %100)"
+ },
+ {
+  "no": 13,
+  "ad": "Toplu analiz CSV",
+  "ok": true,
+  "not": "6 dağılım kartı, çubukta 5 parça, tabloda 5 satır, indirilen CSV 5 satır + başlık (\"metin,model_sinif,model_sinif_adi,guven,hakaret,p_yok,p_hedefsiz_kufur,p_tck125_sovme,p_tck106_tehdit,p_tck216_asagilama\")"
+ },
+ {
+  "no": 14,
+  "ad": "Servis kapalı",
+  "ok": true,
+  "not": "servis kapalı=true, 201 döndü, etiket null, yayında=true, rozet yok=true, kuyrukta sınıfsız=true"
+ },
+ {
+  "no": 15,
+  "ad": "Servis açılınca \"Sınıfsızları etiketle\"",
+  "ok": true,
+  "not": "servis açıldı=true, \"1 tweet etiketlendi.\", tweet artık yok %100"
+ }
+]
