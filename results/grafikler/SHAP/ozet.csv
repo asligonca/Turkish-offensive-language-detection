@@ -1,0 +1,8 @@
+ornek,metin,tahmin,olasilik,yontem,en_etkili_3
+sovme,@ahmet sen tam bir şerefsizsin,tck125_sovme,0.997,SHAP,şeref | siz | sin
+tehdit,@mehmet seni bulacağım ve öldüreceğim,tck106_tehdit,0.933,SHAP,seni | ve | öldür
+saka_tehdit,bizi unutursan seni gebertirim 😂 çok seviyorum,yok,0.817,SHAP,seviyorum | sevinç | im
+hedefsiz_kufur,amk yine yağmur yağıyor,hedefsiz_kufur,0.997,SHAP,am | k | yor
+216,"bu ülkedeki suriyeliler pislik, hepsi defolsun",tck216_asagilama,0.939,SHAP,iyeli | sur | pislik
+hata_1_geber,@username geber o zaman,tck125_sovme,0.992,SHAP,gebe | r | o
+hata_2_kripto,75 bin altına düşersen seni doğduğuna #username ederim haberin osun..!,tck106_tehdit,0.988,SHAP,ederim | os | #
