@@ -34,6 +34,23 @@ public class AnalysisController {
         }
     }
 
+    /** Kayıtlı analizin kelime katkıları (SHAP). Gövde isteğe bağlı: {"label": "yok"} */
+    @PostMapping("/{id}/explain")
+    public ResponseEntity<?> explain(@PathVariable Long id, @RequestBody(required = false) Map<String, String> body,
+                                     HttpSession session) {
+        Long userId = (Long) session.getAttribute("userId");
+        if (userId == null) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("error", "Giriş yapmanız gerekiyor"));
+        }
+        try {
+            return ResponseEntity.ok(analysisService.explain(userId, id, body == null ? null : body.get("label")));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.badRequest().body(Map.of("error", e.getMessage()));
+        } catch (IllegalStateException e) {
+            return ResponseEntity.status(HttpStatus.BAD_GATEWAY).body(Map.of("error", e.getMessage()));
+        }
+    }
+
     @GetMapping("/history")
     public ResponseEntity<?> history(@RequestParam(defaultValue = "50") int limit, HttpSession session) {
         Long userId = (Long) session.getAttribute("userId");

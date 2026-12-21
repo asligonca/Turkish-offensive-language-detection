@@ -209,6 +209,25 @@
 .lens-note { display: flex; gap: 6px; align-items: flex-start; margin-top: 12px; color: var(--text-2); font-size: 12px; }
 .lens-note .material-icons { font-size: 15px; }
 
+/* Kelime katkıları (SHAP) */
+.lens-explain { margin-top: 14px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--c) 25%, var(--sep)); }
+.explain-btn { display: inline-flex; align-items: center; gap: 6px; }
+.explain-btn .material-icons, .explain-head .material-icons { font-size: 17px; color: var(--ct); }
+.explain-wait { display: flex; gap: 10px; align-items: center; color: var(--text-2); font-size: 14px; }
+.explain-spin { flex: none; width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--sep); border-top-color: var(--ct); animation: xspin 0.8s linear infinite; }
+@keyframes xspin { to { transform: rotate(360deg); } }
+.explain-head { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; }
+.explain-text { margin-top: 10px; padding: 12px 14px; border-radius: 12px; background: #fff; border: 1px solid var(--sep); line-height: 2; overflow-wrap: anywhere; }
+.xw { padding: 2px 4px; border-radius: 5px; }
+.xw.pos { background: color-mix(in srgb, var(--c) var(--a), transparent); }
+.xw.neg { background: color-mix(in srgb, var(--accent) var(--a), transparent); }
+.explain-top { margin-top: 8px; font-size: 14px; color: var(--text-2); }
+.explain-top b { color: var(--text-1); }
+.explain-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 8px; font-size: 12px; color: var(--text-2); }
+.explain-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.explain-legend i { display: inline-block; width: 14px; height: 14px; padding: 0; }
+@media (prefers-reduced-motion: reduce) { .explain-spin { animation: none; } }
+
 .history-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 8px; }
 .history-head h3 { font-size: 20px; font-weight: 800; }
 .history-item { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; border-top: 1px solid var(--sep); cursor: pointer; transition: background 0.2s; }

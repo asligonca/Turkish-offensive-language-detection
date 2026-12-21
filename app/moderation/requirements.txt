@@ -3,3 +3,4 @@ uvicorn>=0.30
 torch>=2.4
 transformers>=5.0
 emoji>=2.12
+shap>=0.46

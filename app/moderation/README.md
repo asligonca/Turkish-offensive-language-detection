@@ -25,8 +25,22 @@ Admin panelindeki "Sınıfsızları etiketle" düğmesi bu tweet'leri sonradan s
 | `GET /health` | – | model, cihaz, sınıflar |
 | `POST /predict` | `{"text": "..."}` | `{"label", "score", "offensive", "probs", "model"}` |
 | `POST /predict/batch` | `{"texts": [...]}` (en fazla 64) | yukarıdakinin listesi |
+| `POST /explain` | `{"text": "...", "label": null}` | `{"label", "explained_label", "score", "base_value", "clean_text", "tokens", "words", "model", "method"}` |
 
 `offensive`, eğitimdeki tanımı izler: yalnızca TCK maddeleri. `hedefsiz_kufur` offensive sayılmaz.
+
+## Açıklama (SHAP)
+
+`/explain`, Berkay'ın `notebooks/08_shap_aciklanabilirlik.ipynb` notebook'undaki yöntemi kullanır: Partition explainer, metin maskeleyici, `clean_text` sonrası metin, `max_evals` 500.
+`label` boşsa tahmin edilen sınıf açıklanır. Belirli bir sınıfın açıklaması için `label` verilir (ör. `"yok"`).
+
+- `tokens`: modelin alt-kelime parçaları ve SHAP değerleri (`şeref`, `siz`, `sin`).
+- `words`: aynı değerlerin kelime başına toplamı. SHAP değerleri toplanabilir: `base_value + Σ value ≈ score`.
+- Pozitif değer, kelimenin açıklanan sınıfın olasılığını artırdığını gösterir. Negatif değer olasılığı azaltır.
+
+Bir açıklama yüzlerce model çağrısı yapar. Apple Silicon'da (MPS) tweet başına 8–10 sn, Colab CPU'da 14–72 sn sürdü.
+Bu yüzden tweet gönderme akışında çağrılmaz, yalnızca istek üzerine çalışır. Aynı anda tek açıklama hesaplanır.
+Süreyi kısaltmak için `EXPLAIN_MAX_EVALS` düşürülebilir. Değer düşerse açıklamanın kesinliği de düşer.
 
 ## Ön işleme
 

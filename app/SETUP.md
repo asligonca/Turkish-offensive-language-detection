@@ -120,6 +120,7 @@ Frontend `frontend/` klasöründedir. Maven derlerken içeriğini jar içine `st
 | `moderation.enabled` | `true` | `false` ise model hiç çağrılmaz. |
 | `moderation.url` | `http://localhost:8000` | Moderasyon servisinin adresi. |
 | `moderation.timeout-ms` | `3000` | Servis bu sürede yanıt vermezse tweet sınıfsız yayınlanır. |
+| `moderation.explain-timeout-ms` | `120000` | "Neden bu sonuç?" (SHAP) açıklaması için bekleme süresi. |
 | `moderation.threshold.min-confidence` | `0.53` | Bu güvenin altında otomatik işlem yapılmaz. |
 | `moderation.threshold.hold` | `0.85` | Tehdit bu güvenin üstündeyse admin onayına kadar gizlenir. |
 | `moderation.strike.limit` | `3` | Admin bu kadar tweet kaldırınca kullanıcı kısıtlanır. |

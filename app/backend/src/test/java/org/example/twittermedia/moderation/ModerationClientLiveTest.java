@@ -10,7 +10,7 @@ import static org.junit.jupiter.api.Assumptions.assumeTrue;
 /** moderation/app.py localhost:8000'de çalışıyorsa koşar, değilse atlanır. */
 class ModerationClientLiveTest {
 
-    private final ModerationClient client = new ModerationClient("http://localhost:8000", true, 10000);
+    private final ModerationClient client = new ModerationClient("http://localhost:8000", true, 10000, 120000);
 
     @Test
     void classifiesAgainstRunningService() {
@@ -31,7 +31,7 @@ class ModerationClientLiveTest {
 
     @Test
     void unreachableServiceFailsOpen() {
-        var down = new ModerationClient("http://localhost:1", true, 500);
+        var down = new ModerationClient("http://localhost:1", true, 500, 500);
         assertTrue(down.classify("merhaba").isEmpty());
         assertTrue(down.classifyBatch(List.of("merhaba")).isEmpty());
     }

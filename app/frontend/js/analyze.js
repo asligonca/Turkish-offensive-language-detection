@@ -1,6 +1,7 @@
 // Tweet analiz sayfası: metin veya x.com linki -> model sınıfı, olasılıklar, kullanıcıya özel geçmiş.
 const TWEET_URL_RE = /^(?:https?:\/\/)?(?:www\.|mobile\.)?(?:x|twitter)\.com\/[A-Za-z0-9_]{1,15}\/status(?:es)?\/\d+/i;
 let historyItems = [];
+const explainCache = new Map();   // analiz id -> /explain yanıtı (aynı metin her seferinde aynı sonucu verir)
 
 document.addEventListener('DOMContentLoaded', async () => {
     const user = await loadUser();
@@ -103,9 +104,55 @@ function renderLens(r) {
             </div>
             ${lowConf ? `<div class="lens-note" style="color:var(--orange)"><span class="material-icons">help</span><span>Model bu metinde emin değil (güven %${Math.round(MIN_CONFIDENCE * 100)} altında). Platformda bu tweet uyarı vermeden yayınlanırdı.</span></div>` : ''}
             ${r.label === 'tck216_asagilama' ? `<div class="lens-note"><span class="material-icons">info</span><span>Aşağılama sınıfında modelin başarısı daha düşüktür (F1 0,46).</span></div>` : ''}
+            ${r.id != null ? `<div class="lens-explain" id="lens-explain">${explainButtonHtml(r.id)}</div>` : ''}
             <div class="lens-note"><span class="material-icons">gavel</span><span>${MODERATION_DISCLAIMER}</span></div>
         </article>`;
     fillLensBars(out);
+    if (r.id != null && explainCache.has(r.id)) renderExplanation(explainCache.get(r.id));
+}
+
+// --- Kelime katkıları (SHAP, moderation/app.py /explain) ---
+function explainButtonHtml(id) {
+    return `<button type="button" class="chip explain-btn" onclick="explainAnalysis(${id})">
+        <span class="material-icons">psychology</span>Neden bu sonuç?</button>`;
+}
+
+async function explainAnalysis(id) {
+    const box = document.getElementById('lens-explain');
+    if (!box) return;
+    box.innerHTML = `<div class="explain-wait"><span class="explain-spin" aria-hidden="true"></span>
+        <span>Kelime katkıları hesaplanıyor. Model metni yüzlerce kez maskeleyerek dener, 10–60 sn sürebilir.</span></div>`;
+    try {
+        const e = await analysisRequest(`/analysis/${id}/explain`, {});
+        explainCache.set(id, e);
+        if (document.getElementById('lens-explain') === box) renderExplanation(e);
+    } catch (err) {
+        box.innerHTML = `<div class="form-error" style="margin:0"><span class="material-icons">error</span><span>${escapeHtml(err.message)}</span></div>
+            ${explainButtonHtml(id)}`;
+    }
+}
+
+function renderExplanation(e) {
+    const box = document.getElementById('lens-explain');
+    if (!box) return;
+    const words = e.words || [];
+    const max = Math.max(...words.map(w => Math.abs(w.value)), 1e-6);
+    const sign = (v) => (v >= 0 ? '+' : '−') + Math.abs(v).toFixed(3).replace('.', ',');
+    const top = words.filter(w => w.value > 0).sort((a, b) => b.value - a.value).slice(0, 3);
+    const label = e.explained_label_name || e.explained_label;
+    box.innerHTML = `
+        <div class="explain-head"><span class="material-icons">psychology</span>Kelime katkıları · ${escapeHtml(label)}</div>
+        <div class="explain-text">${words.map(w => {
+            const a = Math.round(Math.min(Math.abs(w.value) / max, 1) * 70);
+            const cls = w.value >= 0 ? 'pos' : 'neg';
+            return `<span class="xw ${cls}" style="--a:${a}%" title="${escapeHtml(w.word)}: ${sign(w.value)}">${escapeHtml(w.word)}</span>`;
+        }).join(' ')}</div>
+        ${top.length ? `<div class="explain-top">En etkili: ${top.map(w => `<b>${escapeHtml(w.word)}</b> ${sign(w.value)}`).join(' · ')}</div>` : ''}
+        <div class="explain-legend">
+            <span><i class="xw pos" style="--a:60%"></i>“${escapeHtml(label)}” olasılığını artırır</span>
+            <span><i class="xw neg" style="--a:60%"></i>azaltır</span>
+        </div>
+        <div class="lens-note" style="margin-top:8px"><span class="material-icons">info</span><span>SHAP (Partition). Model metni temizlenmiş hâliyle görür: küçük harf, @username, emojiler yazıya çevrilmiş. Değerlerin toplamı başlangıç değeriyle (${pct(e.base_value)}) birlikte güveni (${pct(e.score)}) verir.</span></div>`;
 }
 
 async function loadHistory() {

@@ -82,6 +82,22 @@ public class AnalysisService {
         repository.delete(a);
     }
 
+    /** Kullanıcının kendi analizindeki metin için kelime katkıları (SHAP). label null ise tahmin edilen sınıf. */
+    public Map<String, Object> explain(Long userId, Long id, String label) {
+        TweetAnalysis a = repository.findById(id).orElseThrow(() -> new IllegalArgumentException("Analiz bulunamadı."));
+        if (!a.getUserId().equals(userId)) {
+            throw new IllegalArgumentException("Bu analiz size ait değil.");
+        }
+        if (label != null && !label.isBlank() && !ModerationLabels.DISPLAY_NAMES.containsKey(label)) {
+            throw new IllegalArgumentException("Bilinmeyen sınıf: " + label);
+        }
+        Map<String, Object> out = new LinkedHashMap<>(moderationClient.explain(a.getText(), label)
+                .orElseThrow(() -> new IllegalStateException("Açıklama alınamadı. moderation/app.py çalışıyor ve /explain ucu var mı?")));
+        Object explained = out.get("explained_label");
+        out.put("explained_label_name", ModerationLabels.displayName(explained == null ? null : explained.toString()));
+        return out;
+    }
+
     /** Admin toplu analiz: en fazla 64 metin, kaydedilmez. Boş satırlar "bos" olarak döner. */
     public List<AnalysisResultDTO> batch(List<String> texts) {
         if (texts == null || texts.isEmpty()) return List.of();
